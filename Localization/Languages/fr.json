@@ -251,6 +251,22 @@
       "value": "Afficher les écrans masqués"
     },
     {
+      "key": "screenShare.showOn",
+      "value": "Afficher sur"
+    },
+    {
+      "key": "screenShare.showOn.tooltip",
+      "value": "Diffuse ton partage sur l'un des lecteurs vidéo du monde au lieu de ton propre écran. Tout ce que le monde relie à ce lecteur, comme son éclairage, suit ton partage. Tu dois avoir le contrôle de ce lecteur."
+    },
+    {
+      "key": "screenShare.showOn.own",
+      "value": "Ton propre écran"
+    },
+    {
+      "key": "screenShare.showOn.failed",
+      "value": "Impossible d'afficher ton partage ici : tu n'as pas le contrôle de ce lecteur."
+    },
+    {
       "key": "screenShare.viewing.hidden",
       "value": "Masqués par vous : {0}"
     },

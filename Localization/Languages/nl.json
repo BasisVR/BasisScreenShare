@@ -251,6 +251,22 @@
       "value": "Verborgen schermen tonen"
     },
     {
+      "key": "screenShare.showOn",
+      "value": "Tonen op"
+    },
+    {
+      "key": "screenShare.showOn.tooltip",
+      "value": "Speel je gedeelde scherm af op een van de videospelers van de wereld in plaats van op je eigen scherm. Alles wat de wereld aan die speler koppelt, zoals de verlichting, volgt je gedeelde scherm. Je hebt controle over die speler nodig."
+    },
+    {
+      "key": "screenShare.showOn.own",
+      "value": "Je eigen scherm"
+    },
+    {
+      "key": "screenShare.showOn.failed",
+      "value": "Je gedeelde scherm kon daar niet worden getoond: je hebt geen controle over die speler."
+    },
+    {
       "key": "screenShare.viewing.hidden",
       "value": "Door jou verborgen: {0}"
     },

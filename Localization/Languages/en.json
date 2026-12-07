@@ -267,6 +267,22 @@
       "value": "Show Hidden Screens"
     },
     {
+      "key": "screenShare.showOn",
+      "value": "Show On"
+    },
+    {
+      "key": "screenShare.showOn.tooltip",
+      "value": "Play your share on one of the world's video players instead of your own screen. Whatever the world wires to that player, such as its lighting, follows your share. You need control of that player."
+    },
+    {
+      "key": "screenShare.showOn.own",
+      "value": "Your Own Screen"
+    },
+    {
+      "key": "screenShare.showOn.failed",
+      "value": "Couldn't show your share there: you don't have control of that player."
+    },
+    {
       "key": "screenShare.viewing.hidden",
       "value": "Hidden by you: {0}"
     },

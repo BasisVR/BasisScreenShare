@@ -251,6 +251,22 @@
       "value": "Mostrar telas ocultas"
     },
     {
+      "key": "screenShare.showOn",
+      "value": "Mostrar em"
+    },
+    {
+      "key": "screenShare.showOn.tooltip",
+      "value": "Reproduz a tua partilha num dos leitores de vídeo do mundo em vez do teu próprio ecrã. Tudo o que o mundo liga a esse leitor, como a iluminação, acompanha a tua partilha. Precisas de ter o controlo desse leitor."
+    },
+    {
+      "key": "screenShare.showOn.own",
+      "value": "O teu próprio ecrã"
+    },
+    {
+      "key": "screenShare.showOn.failed",
+      "value": "Não foi possível mostrar a tua partilha aí: não tens o controlo desse leitor."
+    },
+    {
       "key": "screenShare.viewing.hidden",
       "value": "Ocultadas por você: {0}"
     },

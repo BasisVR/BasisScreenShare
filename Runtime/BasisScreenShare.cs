@@ -30,6 +30,8 @@ public class BasisScreenShare : MonoBehaviour
     public int CurrentKbps => sender != null ? sender.CurrentKbps : TargetKbps;
     public BasisScreenShareNative.Status CaptureStatus { get; private set; }
     public BasisScreenShareClient.Remote Remote { get; private set; }
+    public BasisMediaPlayer WorldTarget;
+    public int PreviewEpoch { get; private set; }
     public event Action Changed;
     const float PoseInterval = 0.1f, StatusInterval = 0.5f, KeyRequestInterval = 1f;
     const int StallFrames = 12;
@@ -382,6 +384,7 @@ public class BasisScreenShare : MonoBehaviour
                 {
                     if (previewOpen && Player != null) Player.Stop();
                     previewOpen = false;
+                    PreviewEpoch++;
                 }
                 bool changed = next.Width != info.Width || next.Height != info.Height || next.Fps != info.Fps || next.HasAudio != info.HasAudio || next.Title != info.Title;
                 info = next;
@@ -426,14 +429,15 @@ public class BasisScreenShare : MonoBehaviour
 
     void UpdatePreview()
     {
-        bool want = CaptureStatus != null && CaptureStatus.Running && Player != null && Near();
+        BasisMediaPlayer world = WorldTarget != null ? WorldTarget : null;
+        bool want = CaptureStatus != null && CaptureStatus.Running && Player != null && world == null && Near();
         if (want && !previewOpen) previewOpen = Player.LoadPushStream("local");
         else if (!want && previewOpen)
         {
             Player.Stop();
             previewOpen = false;
         }
-        ulong handle = previewOpen ? Player.PushHandle : 0;
+        ulong handle = world != null ? world.PushHandle : previewOpen ? Player.PushHandle : 0;
         if (handle == attachedPreview && capture == attachedCapture) return;
         if (capture == 0 || !BasisScreenShareNative.PluginCurrent) return;
         BasisScreenShareNative.bm_capture_set_preview(capture, handle);
@@ -455,7 +459,10 @@ public class BasisScreenShare : MonoBehaviour
     void UpdateRemote()
     {
         BasisScreenShareClient.Remote remote = Remote;
-        if (remote == null || remote.Ended) return;
+        if (remote == null || remote.Ended || remote.WorldPlayer != null)
+        {
+            return;
+        }
         FollowPlacement(remote, false);
         if (PoseDue(Time.unscaledTime)) BasisScreenShareClient.SendMove(remote.Sharer, CurrentPose());
         bool want = BasisScreenShareSettings.Receive.RawValue && BasisScreenShareNative.CanView && Near();
@@ -530,8 +537,14 @@ public class BasisScreenShare : MonoBehaviour
     {
         if (IsRemote)
         {
-            if (Remote != null) SetPushHandle(Remote, 0);
-            if (Remote != null && !Remote.Ended) BasisScreenShareClient.SetRoute(Remote, BasisScreenShareClient.RouteNone);
+            if (Remote != null && Remote.WorldPlayer == null)
+            {
+                SetPushHandle(Remote, 0);
+                if (!Remote.Ended)
+                {
+                    BasisScreenShareClient.SetRoute(Remote, BasisScreenShareClient.RouteNone);
+                }
+            }
             if (Remote != null && Remote.Screen == this) Remote.Screen = null;
             return;
         }

@@ -251,6 +251,22 @@
       "value": "Mostrar pantallas ocultas"
     },
     {
+      "key": "screenShare.showOn",
+      "value": "Mostrar en"
+    },
+    {
+      "key": "screenShare.showOn.tooltip",
+      "value": "Reproduce tu pantalla compartida en uno de los reproductores de video del mundo en lugar de en tu propia pantalla. Todo lo que el mundo conecta a ese reproductor, como su iluminación, sigue a tu pantalla compartida. Necesitas tener el control de ese reproductor."
+    },
+    {
+      "key": "screenShare.showOn.own",
+      "value": "Tu propia pantalla"
+    },
+    {
+      "key": "screenShare.showOn.failed",
+      "value": "No se pudo mostrar tu pantalla compartida ahí: no tienes el control de ese reproductor."
+    },
+    {
       "key": "screenShare.viewing.hidden",
       "value": "Ocultas por ti: {0}"
     },

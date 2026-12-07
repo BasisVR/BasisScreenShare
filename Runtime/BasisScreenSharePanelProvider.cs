@@ -18,7 +18,10 @@ public partial class BasisScreenSharePanelProvider : BasisMenuActionProvider<Bas
     public override bool Hidden => BasisScreenShareClient.Count == 0;
     BasisMenuPanel panel;
     PanelElementDescriptor statusGroup, viewingGroup;
-    PanelDropdown sourceDropdown;
+    PanelDropdown sourceDropdown, showOnDropdown;
+    const string OwnScreenId = "own";
+    readonly List<BasisMediaPlayer> showOnPlayers = new List<BasisMediaPlayer>();
+    string showOnKey;
     PanelButton startButton, showHiddenButton;
     readonly List<BasisScreenShareNative.Source> sources = new List<BasisScreenShareNative.Source>();
     BasisScreenShare watched;
@@ -98,6 +101,8 @@ public partial class BasisScreenSharePanelProvider : BasisMenuActionProvider<Bas
         panel = BasisMainMenu.CreateActiveMenu(BasisMenuPanel.PanelData.Standard(Title), BasisMenuPanel.PanelStyles.Page);
         BoundButton?.BindActiveStateToAddressablesInstance(panel);
         panel.OnInstanceReleased += OnPanelClosed;
+        BasisMediaPlayerRegistry.OnChanged -= Refresh;
+        BasisMediaPlayerRegistry.OnChanged += Refresh;
         RectTransform container = PanelElementDescriptor.CreateNew(PanelElementDescriptor.ElementStyles.ScrollViewVertical, panel.Descriptor.ContentParent).ContentParent;
         BuildShareSection(container);
         BuildViewingSection(container);
@@ -147,6 +152,11 @@ public partial class BasisScreenSharePanelProvider : BasisMenuActionProvider<Bas
         PanelToggle cursor = PanelToggle.CreateNewEntry(group);
         cursor.Descriptor.SetTitle(BasisLocalization.Get("screenShare.cursor"));
         cursor.AssignBinding(BasisScreenShareSettings.ShowCursor);
+        showOnDropdown = PanelDropdown.CreateNewEntry(group);
+        showOnDropdown.Descriptor.SetTitle(BasisLocalization.Get("screenShare.showOn"));
+        showOnDropdown.Descriptor.SetTooltip(BasisLocalization.Get("screenShare.showOn.tooltip"));
+        showOnDropdown.OnValueChanged = OnShowOnChanged;
+        showOnKey = null;
         startButton = PanelButton.CreateNew(PanelButton.ButtonStyles.Default, group);
         startButton.OnClicked += OnStartClicked;
     }
@@ -228,6 +238,53 @@ public partial class BasisScreenSharePanelProvider : BasisMenuActionProvider<Bas
         Refresh();
     }
 
+    void OnShowOnChanged(string id)
+    {
+        if (id == OwnScreenId)
+        {
+            BasisScreenShareWorldScreens.ShowOnOwnScreen();
+            return;
+        }
+        foreach (BasisMediaPlayer player in showOnPlayers)
+        {
+            if (player != null && ShowOnId(player) == id)
+            {
+                BasisScreenShareWorldScreens.ShowOn(player);
+                return;
+            }
+        }
+    }
+
+    static string ShowOnId(BasisMediaPlayer player) => player.GetEntityId().ToString();
+
+    void RefreshShowOn(BasisScreenShare local)
+    {
+        BasisScreenShareWorldScreens.Candidates(showOnPlayers);
+        BasisMediaPlayer shown = BasisScreenShareWorldScreens.Target;
+        if (shown == null)
+        {
+            shown = BasisScreenShareWorldScreens.ShownOn;
+        }
+        if (shown != null && !showOnPlayers.Contains(shown))
+        {
+            showOnPlayers.Add(shown);
+        }
+        showOnDropdown.gameObject.SetActive(local != null && showOnPlayers.Count > 0);
+        List<string> ids = new List<string>(showOnPlayers.Count + 1) { OwnScreenId }, labels = new List<string>(showOnPlayers.Count + 1) { BasisLocalization.Get("screenShare.showOn.own") };
+        foreach (BasisMediaPlayer player in showOnPlayers)
+        {
+            ids.Add(ShowOnId(player));
+            labels.Add(BasisScreenShareWorldScreens.Label(player));
+        }
+        string key = string.Join("\n", ids) + "\n" + string.Join("\n", labels);
+        if (key != showOnKey)
+        {
+            showOnKey = key;
+            showOnDropdown.AssignEntries(ids, labels);
+        }
+        showOnDropdown.SetValueWithoutNotify(shown != null ? ShowOnId(shown) : OwnScreenId);
+    }
+
     void Watch(BasisScreenShare local)
     {
         if (watched == local) return;
@@ -245,6 +302,10 @@ public partial class BasisScreenSharePanelProvider : BasisMenuActionProvider<Bas
         {
             bool idle = local == null || local.State == BasisScreenShare.ShareState.Idle || local.State == BasisScreenShare.ShareState.Error;
             startButton.Descriptor.SetTitle(BasisLocalization.Get(idle ? "screenShare.start" : "screenShare.stop"));
+        }
+        if (showOnDropdown != null)
+        {
+            RefreshShowOn(local);
         }
         if (viewingGroup != null) viewingGroup.SetDescription(DescribeRemotes());
         if (showHiddenButton != null) showHiddenButton.gameObject.SetActive(BasisScreenShareClient.HiddenCount > 0);
@@ -265,6 +326,10 @@ public partial class BasisScreenSharePanelProvider : BasisMenuActionProvider<Bas
         BasisScreenShareNative.Status status = local.CaptureStatus;
         builder.Clear();
         builder.Append(BasisLocalization.Get(local.State == BasisScreenShare.ShareState.Live ? "screenShare.status.live" : "screenShare.status.waiting", local.SourceName, local.TotalViewers));
+        if (BasisScreenShareWorldScreens.LastShowFailed)
+        {
+            builder.Append('\n').Append(BasisLocalization.Get("screenShare.showOn.failed"));
+        }
         if (status != null)
         {
             builder.Append('\n').Append(status.width.ToString(CultureInfo.InvariantCulture)).Append('×').Append(status.height.ToString(CultureInfo.InvariantCulture));
@@ -287,9 +352,11 @@ public partial class BasisScreenSharePanelProvider : BasisMenuActionProvider<Bas
     void OnPanelClosed()
     {
         Watch(null);
+        BasisMediaPlayerRegistry.OnChanged -= Refresh;
         panel = null;
         statusGroup = viewingGroup = null;
-        sourceDropdown = null;
+        sourceDropdown = showOnDropdown = null;
+        showOnKey = null;
         startButton = showHiddenButton = null;
     }
 }
@@ -304,5 +371,9 @@ public class BasisScreenShareRunner : MonoBehaviour
         go.AddComponent<BasisScreenShareRunner>();
     }
 
-    void Update() => BasisScreenShareClient.Pump();
+    void Update()
+    {
+        BasisScreenShareClient.Pump();
+        BasisScreenShareWorldScreens.Tick();
+    }
 }

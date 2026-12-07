@@ -251,6 +251,22 @@
       "value": "非表示の画面を表示"
     },
     {
+      "key": "screenShare.showOn",
+      "value": "表示先"
+    },
+    {
+      "key": "screenShare.showOn.tooltip",
+      "value": "自分の画面ではなく、ワールドのビデオプレイヤーで共有を再生します。照明など、ワールドがそのプレイヤーに接続しているものは共有に合わせて動きます。そのプレイヤーの操作権が必要です。"
+    },
+    {
+      "key": "screenShare.showOn.own",
+      "value": "自分の画面"
+    },
+    {
+      "key": "screenShare.showOn.failed",
+      "value": "そこに共有を表示できませんでした：そのプレイヤーの操作権がありません。"
+    },
+    {
       "key": "screenShare.viewing.hidden",
       "value": "非表示にした画面: {0}"
     },

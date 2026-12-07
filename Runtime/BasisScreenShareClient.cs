@@ -25,6 +25,7 @@ public static partial class BasisScreenShareClient
         public long PushHandle;
         public volatile bool ReopenRequested;
         public BasisScreenShare Screen;
+        public BasisMediaPlayer WorldPlayer;
         internal readonly PendingFrame[] Frames = new PendingFrame[ReorderFrames];
         internal uint NextSequence, NewestComplete;
         internal bool HasNext, HasNewestComplete;
@@ -147,6 +148,29 @@ public static partial class BasisScreenShareClient
     }
 
     static void RaiseChanged() => Changed?.Invoke();
+
+    internal static void NotifyChanged() => RaiseChanged();
+
+    public static Remote Find(ushort sharer)
+    {
+        lock (RemotesLock)
+        {
+            return Remotes.TryGetValue(sharer, out Remote remote) ? remote : null;
+        }
+    }
+
+    internal static void Detach(Remote remote)
+    {
+        if (remote.Screen == null)
+        {
+            return;
+        }
+        UnityEngine.Object.Destroy(remote.Screen.gameObject);
+        remote.Screen = null;
+        RaiseChanged();
+    }
+
+    internal static void Reattach(Remote remote) => Spawn(remote);
 
     public static bool RegisterLocal(BasisScreenShare screen)
     {
@@ -578,7 +602,10 @@ public static partial class BasisScreenShareClient
 
     static void Spawn(Remote remote)
     {
-        if (remote.Ended || remote.Hidden || remote.Screen != null) return;
+        if (remote.Ended || remote.Hidden || remote.Screen != null || remote.WorldPlayer != null)
+        {
+            return;
+        }
         var handle = Addressables.InstantiateAsync(BasisScreenShare.SpawnUrl);
         if (handle.IsDone) OnSpawned(remote, handle);
         else handle.Completed += op => OnSpawned(remote, op);
@@ -592,7 +619,7 @@ public static partial class BasisScreenShareClient
             BasisDebug.LogError($"[ScreenShare] could not spawn the screen for {SharerName(remote.Sharer)}: {op.OperationException?.Message}", BasisDebug.LogTag.Video);
             return;
         }
-        if (remote.Ended || remote.Hidden || remote.Screen != null || !go.TryGetComponent(out BasisScreenShare screen))
+        if (remote.Ended || remote.Hidden || remote.Screen != null || remote.WorldPlayer != null || !go.TryGetComponent(out BasisScreenShare screen))
         {
             Addressables.ReleaseInstance(go);
             return;

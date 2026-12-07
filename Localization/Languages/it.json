@@ -251,6 +251,22 @@
       "value": "Mostra schermi nascosti"
     },
     {
+      "key": "screenShare.showOn",
+      "value": "Mostra su"
+    },
+    {
+      "key": "screenShare.showOn.tooltip",
+      "value": "Riproduci la tua condivisione su uno dei lettori video del mondo invece che sul tuo schermo. Tutto ciò che il mondo collega a quel lettore, come l'illuminazione, segue la tua condivisione. Devi avere il controllo di quel lettore."
+    },
+    {
+      "key": "screenShare.showOn.own",
+      "value": "Il tuo schermo"
+    },
+    {
+      "key": "screenShare.showOn.failed",
+      "value": "Impossibile mostrare la tua condivisione lì: non hai il controllo di quel lettore."
+    },
+    {
       "key": "screenShare.viewing.hidden",
       "value": "Nascosti da te: {0}"
     },

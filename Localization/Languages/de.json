@@ -251,6 +251,22 @@
       "value": "Ausgeblendete Bildschirme zeigen"
     },
     {
+      "key": "screenShare.showOn",
+      "value": "Zeigen auf"
+    },
+    {
+      "key": "screenShare.showOn.tooltip",
+      "value": "Zeigt deine Freigabe auf einem Videoplayer der Welt statt auf deinem eigenen Bildschirm. Alles, was die Welt mit diesem Player verbindet, etwa die Beleuchtung, folgt deiner Freigabe. Du brauchst die Kontrolle über diesen Player."
+    },
+    {
+      "key": "screenShare.showOn.own",
+      "value": "Dein eigener Bildschirm"
+    },
+    {
+      "key": "screenShare.showOn.failed",
+      "value": "Deine Freigabe konnte dort nicht gezeigt werden: Du hast keine Kontrolle über diesen Player."
+    },
+    {
       "key": "screenShare.viewing.hidden",
       "value": "Von dir ausgeblendet: {0}"
     },

@@ -251,6 +251,22 @@
       "value": "顯示已隱藏的螢幕"
     },
     {
+      "key": "screenShare.showOn",
+      "value": "顯示在"
+    },
+    {
+      "key": "screenShare.showOn.tooltip",
+      "value": "在世界的某個影片播放器上播放你的分享，而不是在你自己的螢幕上。世界連接到該播放器的內容（例如燈光）會跟隨你的分享。你需要擁有該播放器的控制權。"
+    },
+    {
+      "key": "screenShare.showOn.own",
+      "value": "你自己的螢幕"
+    },
+    {
+      "key": "screenShare.showOn.failed",
+      "value": "無法在那裡顯示你的分享：你沒有該播放器的控制權。"
+    },
+    {
       "key": "screenShare.viewing.hidden",
       "value": "你已隱藏：{0}"
     },

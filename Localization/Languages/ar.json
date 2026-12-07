@@ -251,6 +251,22 @@
       "value": "إظهار الشاشات المخفية"
     },
     {
+      "key": "screenShare.showOn",
+      "value": "العرض على"
+    },
+    {
+      "key": "screenShare.showOn.tooltip",
+      "value": "شغّل مشاركتك على أحد مشغلات الفيديو في العالم بدلاً من شاشتك الخاصة. كل ما يربطه العالم بهذا المشغل، مثل الإضاءة، يتبع مشاركتك. تحتاج إلى التحكم في هذا المشغل."
+    },
+    {
+      "key": "screenShare.showOn.own",
+      "value": "شاشتك الخاصة"
+    },
+    {
+      "key": "screenShare.showOn.failed",
+      "value": "تعذر عرض مشاركتك هناك: ليس لديك تحكم في هذا المشغل."
+    },
+    {
       "key": "screenShare.viewing.hidden",
       "value": "أخفيتها: {0}"
     },
