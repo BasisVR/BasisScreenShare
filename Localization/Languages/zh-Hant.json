@@ -31,6 +31,30 @@
       "value": "找不到顯示器或視窗"
     },
     {
+      "key": "screenShare.source.camera",
+      "value": "攝影機：{0}"
+    },
+    {
+      "key": "screenShare.source.cameraDefault",
+      "value": "攝影機"
+    },
+    {
+      "key": "screenShare.error.cameraDenied",
+      "value": "未允許存取攝影機。請允許攝影機後重新開始。"
+    },
+    {
+      "key": "screenShare.error.noCamera",
+      "value": "找不到攝影機。"
+    },
+    {
+      "key": "screenShare.error.cameraBusy",
+      "value": "攝影機正被其他應用程式使用。"
+    },
+    {
+      "key": "screenShare.error.cameraNoFrames",
+      "value": "攝影機沒有傳送畫面。請關閉正在使用它的其他應用程式後重新開始。"
+    },
+    {
       "key": "screenShare.refreshSources",
       "value": "重新整理清單"
     },

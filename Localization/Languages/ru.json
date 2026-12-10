@@ -31,6 +31,30 @@
       "value": "Дисплеи и окна не найдены"
     },
     {
+      "key": "screenShare.source.camera",
+      "value": "Камера: {0}"
+    },
+    {
+      "key": "screenShare.source.cameraDefault",
+      "value": "Камера"
+    },
+    {
+      "key": "screenShare.error.cameraDenied",
+      "value": "Доступ к камере не разрешён. Разрешите камеру и начните снова."
+    },
+    {
+      "key": "screenShare.error.noCamera",
+      "value": "Камера не найдена."
+    },
+    {
+      "key": "screenShare.error.cameraBusy",
+      "value": "Камера используется другим приложением."
+    },
+    {
+      "key": "screenShare.error.cameraNoFrames",
+      "value": "Камера не передаёт изображение. Закройте другие приложения, которые её используют, и начните снова."
+    },
+    {
       "key": "screenShare.refreshSources",
       "value": "Обновить список"
     },

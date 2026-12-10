@@ -23,6 +23,7 @@ public class BasisScreenShare : MonoBehaviour
     public string SourceId { get; private set; }
     public string SourceName { get; private set; }
     public bool PortalSource => source != null && source.IsPortal;
+    public bool CameraSource => source != null && source.IsCamera;
     public int Viewers { get; private set; }
     public int DirectViewers => sender != null ? sender.DirectViewers : 0;
     public int TotalViewers => Viewers + DirectViewers;
@@ -52,6 +53,7 @@ public class BasisScreenShare : MonoBehaviour
     bool infoPending;
     Vector2Int bitrateSize;
     BasisScreenShareNative.Source source;
+    BasisScreenShareCamera camera;
     BasisScreenShareControls controls;
     Bounds screenBounds = new Bounds(Vector3.zero, new Vector3(14.46f, 8.14f, 0f));
 
@@ -175,7 +177,14 @@ public class BasisScreenShare : MonoBehaviour
 
     void OnTextSettingChanged(string _) => Recast(source);
 
-    void OnToggleSettingChanged(bool _) => Recast(source);
+    void OnToggleSettingChanged(bool _)
+    {
+        if (CameraSource)
+        {
+            return;
+        }
+        Recast(source);
+    }
 
     public bool IsSharing => State != ShareState.Idle && State != ShareState.Error;
 
@@ -232,6 +241,7 @@ public class BasisScreenShare : MonoBehaviour
     {
         if (capture == 0) return;
         sender?.SetCapture(0, TargetKbps);
+        camera?.Close();
         BasisScreenShareNative.bm_capture_close(capture);
         capture = attachedCapture = attachedPreview = 0;
     }
@@ -239,18 +249,26 @@ public class BasisScreenShare : MonoBehaviour
     bool OpenCapture(BasisScreenShareNative.Source source, long ptsBase)
     {
         if (BasisScreenShareNative.CanCapture && !BasisScreenShareNative.PluginCurrent) return Fail(BasisLocalization.Get(Application.isEditor ? "screenShare.error.restart" : "screenShare.error.pluginMissing"));
-        if (source == null || !BasisScreenShareNative.CanCapture) return Fail(BasisLocalization.Get(BasisScreenShareNative.UnsupportedKey));
+        if (source == null || (source.IsCamera ? !BasisScreenShareNative.CanCaptureCamera : !BasisScreenShareNative.CanCapture))
+        {
+            return Fail(BasisLocalization.Get(BasisScreenShareNative.UnsupportedKey));
+        }
         if (BasisScreenShareClient.LockedForMe) return Fail(BasisLocalization.Get("screenShare.error.locked"));
         Vector2Int max = BasisScreenShareSettings.MaxSize(BasisScreenShareSettings.Resolution.RawValue, new Vector2Int(source.width, source.height));
         int fps = BasisScreenShareSettings.Fps(BasisScreenShareSettings.FrameRate.RawValue);
         bitrateSize = BasisScreenShareSettings.EncodedSize(max, new Vector2Int(source.width, source.height));
         TargetKbps = BasisScreenShareSettings.Bitrate(BasisScreenShareSettings.Quality.RawValue, bitrateSize, fps, BasisScreenShareClient.ServerMaxKbps);
-        BasisScreenShareNative.Config config = new BasisScreenShareNative.Config { AudioSource = BasisScreenShareSettings.AudioSource.RawValue, PtsBaseUs = ptsBase, SourceId = source.id, MaxWidth = max.x, MaxHeight = max.y, Fps = fps, BitrateKbps = TargetKbps, KeyframeIntervalMs = 10000, AudioBitrateKbps = BasisScreenShareSettings.AudioBitrateKbps, Cursor = BasisScreenShareSettings.ShowCursor.RawValue, Audio = BasisScreenShareSettings.ShareAudio.RawValue };
+        BasisScreenShareNative.Config config = new BasisScreenShareNative.Config { AudioSource = BasisScreenShareSettings.AudioSource.RawValue, PtsBaseUs = ptsBase, SourceId = source.id, MaxWidth = max.x, MaxHeight = max.y, Fps = fps, BitrateKbps = TargetKbps, KeyframeIntervalMs = 10000, AudioBitrateKbps = BasisScreenShareSettings.AudioBitrateKbps, Cursor = !source.IsCamera && BasisScreenShareSettings.ShowCursor.RawValue, Audio = !source.IsCamera && BasisScreenShareSettings.ShareAudio.RawValue };
         if (!BasisScreenShareNative.Open(config, out capture)) return Fail(BasisLocalization.Get("screenShare.error.open"));
+        if (source.IsCamera && !BasisScreenShareNative.IsWeb)
+        {
+            camera ??= new BasisScreenShareCamera();
+            camera.Open(source.id, max, fps);
+        }
         sender?.SetCapture(capture, TargetKbps);
         this.source = source;
         SourceId = source.id;
-        SourceName = source.name;
+        SourceName = source.IsCamera && string.IsNullOrEmpty(source.name) ? BasisLocalization.Get("screenShare.source.cameraDefault") : source.name;
         StatusError = null;
         CaptureStatus = null;
         nextStatus = 0f;
@@ -360,6 +378,7 @@ public class BasisScreenShare : MonoBehaviour
     void UpdateLocal()
     {
         if (capture == 0) return;
+        camera?.Pump(capture);
 #if UNITY_WEBGL && !UNITY_EDITOR
         sender?.Tick();
 #endif

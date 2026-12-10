@@ -31,6 +31,30 @@
       "value": "No se han encontrado monitores ni ventanas"
     },
     {
+      "key": "screenShare.source.camera",
+      "value": "Cámara: {0}"
+    },
+    {
+      "key": "screenShare.source.cameraDefault",
+      "value": "Cámara"
+    },
+    {
+      "key": "screenShare.error.cameraDenied",
+      "value": "No se permitió el acceso a la cámara. Permite la cámara y vuelve a empezar."
+    },
+    {
+      "key": "screenShare.error.noCamera",
+      "value": "No se encontró ninguna cámara."
+    },
+    {
+      "key": "screenShare.error.cameraBusy",
+      "value": "Otra aplicación está usando la cámara."
+    },
+    {
+      "key": "screenShare.error.cameraNoFrames",
+      "value": "La cámara no envió imágenes. Cierra otras aplicaciones que la usen y vuelve a empezar."
+    },
+    {
       "key": "screenShare.refreshSources",
       "value": "Actualizar lista"
     },

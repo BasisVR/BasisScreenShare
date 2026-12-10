@@ -23,7 +23,12 @@ var BasisWebScreenShareLibrary = {
     ].join('\n'),
 
     supported: function () {
-      return typeof navigator !== 'undefined' && navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia && typeof VideoEncoder !== 'undefined' && typeof VideoFrame !== 'undefined' && typeof EncodedVideoChunk !== 'undefined';
+      if (typeof navigator === 'undefined' || !navigator.mediaDevices || typeof VideoEncoder === 'undefined' || typeof VideoFrame === 'undefined' || typeof EncodedVideoChunk === 'undefined') return 0;
+      return (navigator.mediaDevices.getDisplayMedia ? 1 : 0) | (navigator.mediaDevices.getUserMedia ? 2 : 0);
+    },
+
+    camera: function (c) {
+      return typeof c.cfg.source_id === 'string' && c.cfg.source_id.indexOf('camera:') === 0;
     },
 
     status: function (c) {
@@ -41,7 +46,7 @@ var BasisWebScreenShareLibrary = {
       var stream = c.stream, video = stream ? stream.getVideoTracks()[0] : null;
       if (!video || video.readyState !== 'live') return;
       BasisWebShare.unpark();
-      var parked = { stream: new MediaStream(stream.getTracks().map(function (track) { return track.clone(); })), audioAsked: !!c.cfg.audio, label: c.label, timer: 0 };
+      var parked = { stream: new MediaStream(stream.getTracks().map(function (track) { return track.clone(); })), audioAsked: !!c.cfg.audio, camera: BasisWebShare.camera(c), label: c.label, timer: 0 };
       parked.timer = setTimeout(function () { if (BasisWebShare.parked === parked) BasisWebShare.unpark(); }, 3000);
       BasisWebShare.parked = parked;
     },
@@ -57,7 +62,7 @@ var BasisWebScreenShareLibrary = {
 
     adopt: function (c) {
       var parked = BasisWebShare.parked, video = parked ? parked.stream.getVideoTracks()[0] : null;
-      if (!video || video.readyState !== 'live' || (c.cfg.audio && !parked.audioAsked)) return false;
+      if (!video || video.readyState !== 'live' || (c.cfg.audio && !parked.audioAsked) || parked.camera !== BasisWebShare.camera(c)) return false;
       BasisWebShare.parked = null;
       clearTimeout(parked.timer);
       BasisWebShare.run(c, parked.stream);
@@ -112,13 +117,21 @@ var BasisWebScreenShareLibrary = {
       if (cfg.audio && !c.audioContext && typeof AudioContext !== 'undefined') {
         try { c.audioContext = new AudioContext({ sampleRate: 48000 }); } catch (e) { c.audioError = 'screenShare.error.webNoAudio'; }
       }
-      var video = { frameRate: { ideal: fps, max: fps }, cursor: cfg.cursor ? 'always' : 'never' };
-      if (cfg.max_width > 0) video.width = { max: cfg.max_width };
-      if (cfg.max_height > 0) video.height = { max: cfg.max_height };
-      var options = { video: video, audio: cfg.audio ? { echoCancellation: false, noiseSuppression: false, autoGainControl: false, suppressLocalAudioPlayback: false } : false, selfBrowserSurface: 'exclude', surfaceSwitching: 'include', systemAudio: cfg.audio ? 'include' : 'exclude' };
-      var request;
+      var camera = BasisWebShare.camera(c), request;
       c.asked = true;
-      try { request = navigator.mediaDevices.getDisplayMedia(options); } catch (e) { request = Promise.reject(e); }
+      if (camera) {
+        var device = cfg.source_id.substring(7), wanted = { frameRate: { ideal: fps } };
+        if (cfg.max_width > 0) wanted.width = { ideal: cfg.max_width };
+        if (cfg.max_height > 0) wanted.height = { ideal: cfg.max_height };
+        if (device) wanted.deviceId = { exact: device };
+        try { request = navigator.mediaDevices.getUserMedia({ video: wanted, audio: false }); } catch (e) { request = Promise.reject(e); }
+      } else {
+        var video = { frameRate: { ideal: fps, max: fps }, cursor: cfg.cursor ? 'always' : 'never' };
+        if (cfg.max_width > 0) video.width = { max: cfg.max_width };
+        if (cfg.max_height > 0) video.height = { max: cfg.max_height };
+        var options = { video: video, audio: cfg.audio ? { echoCancellation: false, noiseSuppression: false, autoGainControl: false, suppressLocalAudioPlayback: false } : false, selfBrowserSurface: 'exclude', surfaceSwitching: 'include', systemAudio: cfg.audio ? 'include' : 'exclude' };
+        try { request = navigator.mediaDevices.getDisplayMedia(options); } catch (e) { request = Promise.reject(e); }
+      }
       request.then(function (stream) {
         if (c.state !== 'starting') {
           stream.getTracks().forEach(function (track) { track.stop(); });
@@ -128,6 +141,11 @@ var BasisWebScreenShareLibrary = {
       }, function (error) {
         if (c.state !== 'starting') return;
         var name = error ? error.name : '';
+        if (camera) {
+          console.warn('[BasisWebShare] getUserMedia: ' + error);
+          BasisWebShare.stop(c, 'error', name === 'NotAllowedError' || name === 'SecurityError' ? 'screenShare.error.cameraDenied' : name === 'NotFoundError' || name === 'OverconstrainedError' ? 'screenShare.error.noCamera' : name === 'NotReadableError' ? 'screenShare.error.cameraBusy' : 'screenShare.error.open');
+          return;
+        }
         var gesture = name === 'InvalidStateError' || (name === 'NotAllowedError' && navigator.userActivation && !navigator.userActivation.isActive && !c.retried);
         if (gesture && !c.retried) {
           c.retried = true;
@@ -369,7 +387,7 @@ var BasisWebScreenShareLibrary = {
 
   BasisWebShare_Supported__deps: ['$BasisWebShare'],
   BasisWebShare_Supported: function () {
-    return BasisWebShare.supported() ? 1 : 0;
+    return BasisWebShare.supported();
   },
 
   BasisWebShare_Open__deps: ['$BasisWebShare'],
@@ -387,7 +405,7 @@ var BasisWebScreenShareLibrary = {
     BasisWebShare.captures[id] = c;
     if (BasisWebShare.adopt(c)) return id;
     BasisWebShare.unpark();
-    if (navigator.userActivation && !navigator.userActivation.isActive) BasisWebShare.arm(c);
+    if (!BasisWebShare.camera(c) && navigator.userActivation && !navigator.userActivation.isActive) BasisWebShare.arm(c);
     else BasisWebShare.start(c);
     return id;
   },

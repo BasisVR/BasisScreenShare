@@ -17,7 +17,8 @@ public static partial class BasisScreenShareNative
     [DllImport("__Internal")] static extern void BasisWebShare_SetPreview(int id, int session);
     static readonly byte[] webSources = Encoding.UTF8.GetBytes("[{\"id\":\"" + PortalSource + "\",\"kind\":\"window\",\"name\":\"\",\"width\":0,\"height\":0,\"primary\":true}]");
     static readonly double[] frameInfo = new double[5];
-    static uint bm_capture_supported() => BasisWebShare_Supported() != 0 ? 1u : 0u;
+    static uint bm_capture_supported() => (BasisWebShare_Supported() & 1) != 0 ? 1u : 0u;
+    static uint bm_capture_camera_supported() => (BasisWebShare_Supported() & 2) != 0 ? 1u : 0u;
     static unsafe int bm_capture_sources(byte* buffer, UIntPtr capacity)
     {
         if (buffer == null || (int)capacity < webSources.Length) return webSources.Length;

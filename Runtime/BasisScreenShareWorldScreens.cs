@@ -27,7 +27,7 @@ public static partial class BasisScreenShareWorldScreens
     {
         public BasisMediaPlayer Player;
         public ushort Sharer;
-        public string Url;
+        public string Url, Home;
         public int Generation, InfoVersion = -1, PreviewEpoch = -1, StallReceived;
         public bool Open, Shown;
         public float WaitingSince, NextOpen, NextKeyRequest;
@@ -39,6 +39,7 @@ public static partial class BasisScreenShareWorldScreens
 
     [NoAutoStaticsCleanup] static Resolver resolver;
     static readonly List<Binding> bindings = new List<Binding>();
+    static readonly HashSet<BasisMediaPlayer> reportedSkips = new HashSet<BasisMediaPlayer>();
     static BasisMediaPlayerNetworking shownOn, target;
     static string shownUrl, previousUrl;
     static int showOperation;
@@ -74,19 +75,50 @@ public static partial class BasisScreenShareWorldScreens
     public static void Candidates(List<BasisMediaPlayer> into)
     {
         into.Clear();
-        IReadOnlyList<BasisMediaPlayer> players = BasisMediaPlayerRegistry.Players;
-        for (int i = 0; i < players.Count; i++)
+        BasisMediaPlayer[] players = BasisSceneScan.Take<BasisMediaPlayer>(1f);
+        for (int i = 0; i < players.Length; i++)
         {
             BasisMediaPlayer player = players[i];
-            if (player == null || !player.ListInMediaMenu || player.GetComponent<BasisScreenShare>() != null)
+            if (player == null || player.GetComponent<BasisScreenShare>() != null || !IsWorldPlayer(player))
             {
                 continue;
             }
-            if (!player.TryGetComponent(out BasisMediaPlayerNetworking networking) || !networking.CanLocallyControl)
+            if (!player.TryGetComponent(out BasisMediaPlayerNetworking networking))
             {
+                ReportSkip(player, $"it has no {nameof(BasisMediaPlayerNetworking)}");
+                continue;
+            }
+            if (!networking.CanLocallyControl)
+            {
+                ReportSkip(player, "you can't control it");
                 continue;
             }
             into.Add(player);
+        }
+    }
+
+    static bool IsWorldPlayer(BasisMediaPlayer player)
+    {
+        if (player.gameObject.scene.name == "DontDestroyOnLoad")
+        {
+            return false;
+        }
+        Transform transform = player.transform;
+        foreach (KeyValuePair<string, GameObject> spawned in Basis.BasisRuntimeSpawnRegistry.SpawnedGameobjects)
+        {
+            if (spawned.Value != null && transform.IsChildOf(spawned.Value.transform))
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    static void ReportSkip(BasisMediaPlayer player, string reason)
+    {
+        if (reportedSkips.Add(player))
+        {
+            BasisDebug.Log($"[ScreenShare] '{Label(player)}' is not offered for Show On: {reason}.", BasisDebug.LogTag.Video);
         }
     }
 
@@ -99,18 +131,38 @@ public static partial class BasisScreenShareWorldScreens
         return !string.IsNullOrEmpty(player.DisplayName) ? player.DisplayName : player.gameObject.name;
     }
 
-    static bool Announced(BasisScreenShare local) => local != null && (local.State == BasisScreenShare.ShareState.Waiting || local.State == BasisScreenShare.ShareState.Live);
+    const ushort OfflineSharer = ushort.MaxValue;
+
+    static bool Ready(BasisScreenShare local)
+    {
+        if (local == null)
+        {
+            return false;
+        }
+        if (local.State == BasisScreenShare.ShareState.Waiting || local.State == BasisScreenShare.ShareState.Live)
+        {
+            return true;
+        }
+        return !BasisNetworkConnection.LocalPlayerIsConnected && local.IsSharing && local.CaptureStatus != null && local.CaptureStatus.Running;
+    }
+
+    static ushort SelfSharer() => BasisNetworkConnection.TryGetLocalPlayerID(out ushort id) ? id : OfflineSharer;
 
     public static void ShowOn(BasisMediaPlayer player)
     {
-        if (player == null || !player.TryGetComponent(out BasisMediaPlayerNetworking networking))
+        if (player == null)
         {
+            return;
+        }
+        if (!player.TryGetComponent(out BasisMediaPlayerNetworking networking))
+        {
+            BasisDebug.LogWarning($"[ScreenShare] '{Label(player)}' has no {nameof(BasisMediaPlayerNetworking)}, so the share cannot be shown on it.", BasisDebug.LogTag.Video);
             return;
         }
         target = networking;
         applied = false;
         LastShowFailed = false;
-        if (Announced(BasisScreenShareClient.Local))
+        if (Ready(BasisScreenShareClient.Local))
         {
             Apply(networking);
         }
@@ -120,10 +172,11 @@ public static partial class BasisScreenShareWorldScreens
     static async void Apply(BasisMediaPlayerNetworking networking)
     {
         applied = true;
-        if (networking == null || !BasisNetworkConnection.TryGetLocalPlayerID(out ushort self))
+        if (networking == null)
         {
             return;
         }
+        ushort self = SelfSharer();
         BasisMediaPlayer player = networking.MediaPlayer;
         if (shownOn == networking && string.Equals(networking.SyncedUrl, shownUrl, StringComparison.Ordinal))
         {
@@ -134,7 +187,7 @@ public static partial class BasisScreenShareWorldScreens
             Restore();
         }
         int operation = ++showOperation;
-        string url = ToUrl(self), previous = networking.SyncedUrl;
+        string url = ToUrl(self), previous = networking.SyncedUrl, home = player != null ? player.url : null;
         LastShowFailed = false;
         bool ok = false;
         try
@@ -151,13 +204,14 @@ public static partial class BasisScreenShareWorldScreens
         }
         if (!ok || networking == null)
         {
+            BasisDebug.LogWarning($"[ScreenShare] '{Label(player)}' refused the share: no control of that player.", BasisDebug.LogTag.Video);
             LastShowFailed = true;
             BasisScreenShareClient.NotifyChanged();
             return;
         }
         if (shownOn != networking)
         {
-            previousUrl = IsScreenUrl(previous) ? null : previous;
+            previousUrl = !string.IsNullOrEmpty(previous) && !IsScreenUrl(previous) ? previous : !string.IsNullOrEmpty(home) && !IsScreenUrl(home) ? home : null;
         }
         shownOn = networking;
         shownUrl = url;
@@ -229,7 +283,8 @@ public static partial class BasisScreenShareWorldScreens
             }
             Drop(i);
         }
-        bindings.Add(new Binding { Player = player, Sharer = sharer, Url = url, Generation = player.LoadGeneration, WaitingSince = Time.unscaledTime });
+        string home = !string.IsNullOrEmpty(player.url) && !IsScreenUrl(player.url) ? player.url : null;
+        bindings.Add(new Binding { Player = player, Sharer = sharer, Url = url, Home = home, Generation = player.LoadGeneration, WaitingSince = Time.unscaledTime });
         return true;
     }
 
@@ -271,7 +326,7 @@ public static partial class BasisScreenShareWorldScreens
                 BasisScreenShareClient.NotifyChanged();
             }
         }
-        else if (target != null && !applied && Announced(current))
+        else if (target != null && !applied && Ready(current))
         {
             Apply(target);
         }
@@ -283,7 +338,7 @@ public static partial class BasisScreenShareWorldScreens
                 Drop(i);
                 continue;
             }
-            bool self = BasisNetworkConnection.TryGetLocalPlayerID(out ushort id) && id == binding.Sharer;
+            bool self = SelfSharer() == binding.Sharer;
             bool keep = self ? TickLocal(binding) : TickRemote(binding);
             if (!keep)
             {
@@ -410,6 +465,11 @@ public static partial class BasisScreenShareWorldScreens
             Release(binding);
             binding.Shown = false;
             binding.Open = false;
+            if (!string.IsNullOrEmpty(binding.Home))
+            {
+                binding.Player.LoadUrl(binding.Home);
+                return false;
+            }
             binding.Player.Stop();
             binding.Generation = binding.Player.LoadGeneration;
             binding.WaitingSince = Time.unscaledTime;
@@ -435,7 +495,7 @@ public static partial class BasisScreenShareWorldScreens
             binding.Generation = binding.Player.LoadGeneration;
             return;
         }
-        binding.Player.OpenResolved(new BasisResolvedMedia { Url = BasisMediaNative.PushScheme + "share/" + binding.Sharer.ToString(CultureInfo.InvariantCulture), SourceUrl = binding.Url, Liveness = BmLiveness.Live, Title = title, Provider = "screenshare" });
+        binding.Player.OpenResolved(new BasisResolvedMedia { Url = BasisMediaNative.PushScheme + "share/" + binding.Sharer.ToString(CultureInfo.InvariantCulture), SourceUrl = binding.Url, Liveness = binding.Player.liveness, Title = title, Provider = "screenshare" });
         binding.Generation = binding.Player.LoadGeneration;
         binding.Open = binding.Player.PushHandle != 0;
         binding.StallReceived = 0;

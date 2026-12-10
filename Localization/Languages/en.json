@@ -31,6 +31,30 @@
       "value": "No displays or windows found"
     },
     {
+      "key": "screenShare.source.camera",
+      "value": "Camera: {0}"
+    },
+    {
+      "key": "screenShare.source.cameraDefault",
+      "value": "Camera"
+    },
+    {
+      "key": "screenShare.error.cameraDenied",
+      "value": "Camera access was not allowed. Allow the camera and start again."
+    },
+    {
+      "key": "screenShare.error.noCamera",
+      "value": "No camera was found."
+    },
+    {
+      "key": "screenShare.error.cameraBusy",
+      "value": "The camera is in use by another app."
+    },
+    {
+      "key": "screenShare.error.cameraNoFrames",
+      "value": "The camera sent no pictures. Close other apps using it and start again."
+    },
+    {
       "key": "screenShare.refreshSources",
       "value": "Refresh List"
     },

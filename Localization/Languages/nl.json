@@ -31,6 +31,30 @@
       "value": "Geen beeldschermen of vensters gevonden"
     },
     {
+      "key": "screenShare.source.camera",
+      "value": "Camera: {0}"
+    },
+    {
+      "key": "screenShare.source.cameraDefault",
+      "value": "Camera"
+    },
+    {
+      "key": "screenShare.error.cameraDenied",
+      "value": "Cameratoegang is niet toegestaan. Sta de camera toe en begin opnieuw."
+    },
+    {
+      "key": "screenShare.error.noCamera",
+      "value": "Geen camera gevonden."
+    },
+    {
+      "key": "screenShare.error.cameraBusy",
+      "value": "De camera wordt door een andere app gebruikt."
+    },
+    {
+      "key": "screenShare.error.cameraNoFrames",
+      "value": "De camera stuurde geen beelden. Sluit andere apps die hem gebruiken en begin opnieuw."
+    },
+    {
       "key": "screenShare.refreshSources",
       "value": "Lijst vernieuwen"
     },
