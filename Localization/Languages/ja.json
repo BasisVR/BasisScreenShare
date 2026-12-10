@@ -31,6 +31,30 @@
       "value": "ディスプレイまたはウィンドウが見つかりません"
     },
     {
+      "key": "screenShare.source.camera",
+      "value": "カメラ: {0}"
+    },
+    {
+      "key": "screenShare.source.cameraDefault",
+      "value": "カメラ"
+    },
+    {
+      "key": "screenShare.error.cameraDenied",
+      "value": "カメラへのアクセスが許可されませんでした。カメラを許可してもう一度開始してください。"
+    },
+    {
+      "key": "screenShare.error.noCamera",
+      "value": "カメラが見つかりません。"
+    },
+    {
+      "key": "screenShare.error.cameraBusy",
+      "value": "カメラは別のアプリで使用中です。"
+    },
+    {
+      "key": "screenShare.error.cameraNoFrames",
+      "value": "カメラから映像が届きません。カメラを使っている他のアプリを閉じて、もう一度開始してください。"
+    },
+    {
       "key": "screenShare.refreshSources",
       "value": "リストを更新"
     },

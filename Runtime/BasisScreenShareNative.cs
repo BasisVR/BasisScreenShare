@@ -26,6 +26,7 @@ public static partial class BasisScreenShareNative
         public int width, height;
         public bool primary;
         public bool IsMonitor => kind == "monitor";
+        public bool IsCamera => kind == CameraKind;
         public bool IsPortal => id == PortalSource;
     }
 
@@ -67,9 +68,12 @@ public static partial class BasisScreenShareNative
     [DllImport(Dll)] public static extern int bm_capture_set_bitrate(ulong handle, uint kbps);
     [DllImport(Dll)] public static extern int bm_capture_set_preview(ulong handle, ulong session);
     [DllImport(Dll)] public static extern int bm_capture_wait(ulong handle, uint timeoutMs);
+    [DllImport(Dll)] static extern uint bm_capture_camera_supported();
+    [DllImport(Dll)] static extern unsafe int bm_capture_push_frame(ulong handle, byte* data, UIntPtr length, uint width, uint height, uint stride, uint flags);
 #endif
 
-    static int supported = -1, current = -1;
+    public const string CameraKind = "camera";
+    static int supported = -1, current = -1, camera = -1;
     public static bool IsWindows => Application.platform == RuntimePlatform.WindowsPlayer || Application.platform == RuntimePlatform.WindowsEditor;
     public static bool IsLinux => Application.platform == RuntimePlatform.LinuxPlayer || Application.platform == RuntimePlatform.LinuxEditor;
     public static bool IsAndroid => Application.platform == RuntimePlatform.Android;
@@ -121,6 +125,49 @@ public static partial class BasisScreenShareNative
         }
     }
 
+    public static bool CanCaptureCamera
+    {
+        get
+        {
+            if (camera < 0)
+            {
+                camera = 0;
+                if (IsWindows || IsLinux || IsMac || IsWeb)
+                {
+                    try
+                    {
+                        camera = bm_capture_camera_supported() != 0 ? 1 : 0;
+                    }
+                    catch (EntryPointNotFoundException)
+                    {
+                    }
+                    catch (DllNotFoundException)
+                    {
+                    }
+                }
+            }
+            return camera > 0;
+        }
+    }
+
+    public static bool CanShare => CanCapture || CanCaptureCamera;
+
+    public static unsafe bool PushFrame(ulong handle, Color32[] pixels, int width, int height, bool bottomUp)
+    {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        return false;
+#else
+        if (handle == 0 || pixels == null || pixels.Length < width * height)
+        {
+            return false;
+        }
+        fixed (Color32* p = pixels)
+        {
+            return bm_capture_push_frame(handle, (byte*)p, (UIntPtr)(pixels.Length * 4), (uint)width, (uint)height, (uint)(width * 4), bottomUp ? 1u : 0u) == 0;
+        }
+#endif
+    }
+
     public static string Localize(string detail) => !string.IsNullOrEmpty(detail) && detail.StartsWith("screenShare.", StringComparison.Ordinal) ? Basis.BasisUI.BasisLocalization.Get(detail) : detail;
 
     static unsafe string ReadJson(Func<IntPtr, UIntPtr, int> call)
@@ -138,11 +185,18 @@ public static partial class BasisScreenShareNative
 
     public static unsafe List<Source> Sources()
     {
-        if (!CanCapture) return new List<Source>();
-        string json = ReadJson((p, n) => bm_capture_sources((byte*)p, n));
-        if (string.IsNullOrEmpty(json)) return new List<Source>();
-        SourceList list = JsonUtility.FromJson<SourceList>("{\"items\":" + json + "}");
-        return list?.items ?? new List<Source>();
+        List<Source> sources = new List<Source>();
+        if (CanCapture)
+        {
+            string json = ReadJson((p, n) => bm_capture_sources((byte*)p, n));
+            SourceList list = string.IsNullOrEmpty(json) ? null : JsonUtility.FromJson<SourceList>("{\"items\":" + json + "}");
+            if (list?.items != null)
+            {
+                sources.AddRange(list.items);
+            }
+        }
+        BasisScreenShareCamera.AddSources(sources);
+        return sources;
     }
 
     public static unsafe Status ReadStatus(ulong handle)
@@ -186,7 +240,10 @@ public static partial class BasisScreenShareNative
     public static bool Open(Config config, out ulong handle)
     {
         handle = 0;
-        if (!CanCapture) return false;
+        if (BasisScreenShareCamera.IsCamera(config.SourceId) ? !CanCaptureCamera : !CanCapture)
+        {
+            return false;
+        }
         byte[] descriptor = Encoding.UTF8.GetBytes(Describe(config));
         return bm_capture_open(descriptor, (UIntPtr)descriptor.Length, out handle) == 0;
     }

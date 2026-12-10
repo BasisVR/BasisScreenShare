@@ -115,7 +115,10 @@ public partial class BasisScreenSharePanelProvider : BasisMenuActionProvider<Bas
         statusGroup = PanelElementDescriptor.CreateNew(PanelElementDescriptor.ElementStyles.Group, container);
         statusGroup.SetTitle(BasisLocalization.Get("screenShare.yourShare"));
         if (BasisScreenShareClient.Local == null) return;
-        if (!BasisScreenShareNative.CanCapture) return;
+        if (!BasisScreenShareNative.CanShare)
+        {
+            return;
+        }
         RectTransform group = statusGroup.ContentParent;
         sourceDropdown = PanelDropdown.CreateNewEntry(group);
         sourceDropdown.Descriptor.SetTitle(BasisLocalization.Get("screenShare.source"));
@@ -193,7 +196,7 @@ public partial class BasisScreenSharePanelProvider : BasisMenuActionProvider<Bas
         foreach (BasisScreenShareNative.Source source in sources)
         {
             ids.Add(source.id);
-            string label = source.IsPortal ? BasisLocalization.Get(BasisScreenShareNative.IsWeb ? "screenShare.source.browser" : "screenShare.source.portal") : source.IsMonitor ? BasisLocalization.Get("screenShare.source.display", source.name, source.width, source.height) : source.name;
+            string label = source.IsCamera ? BasisLocalization.Get("screenShare.source.camera", string.IsNullOrEmpty(source.name) ? BasisLocalization.Get("screenShare.source.cameraDefault") : source.name) : source.IsPortal ? BasisLocalization.Get(BasisScreenShareNative.IsWeb ? "screenShare.source.browser" : "screenShare.source.portal") : source.IsMonitor ? BasisLocalization.Get("screenShare.source.display", source.name, source.width, source.height) : source.name;
             labels.Add(label.Length > 60 ? label.Substring(0, 57) + "..." : label);
         }
         if (ids.Count == 0)
@@ -314,12 +317,15 @@ public partial class BasisScreenSharePanelProvider : BasisMenuActionProvider<Bas
     string Describe(BasisScreenShare local)
     {
         if (local == null) return BasisLocalization.Get("screenShare.status.none");
-        if (!BasisScreenShareNative.CanCapture) return BasisLocalization.Get(BasisScreenShareNative.UnsupportedKey);
+        if (!BasisScreenShareNative.CanShare)
+        {
+            return BasisLocalization.Get(BasisScreenShareNative.UnsupportedKey);
+        }
         if (!BasisScreenShareNative.PluginCurrent) return BasisLocalization.Get(Application.isEditor ? "screenShare.error.restart" : "screenShare.error.pluginMissing");
         switch (local.State)
         {
             case BasisScreenShare.ShareState.Error: return BasisLocalization.Get("screenShare.status.error", local.StatusError);
-            case BasisScreenShare.ShareState.Starting: return BasisLocalization.Get(!BasisScreenShareClient.Available && Basis.Scripts.Networking.BasisNetworkConnection.LocalPlayerIsConnected ? "screenShare.status.unsupportedServer" : local.CaptureStatus != null && local.CaptureStatus.awaiting ? "screenShare.status.webClick" : (BasisScreenShareNative.IsLinux || BasisScreenShareNative.IsAndroid || BasisScreenShareNative.IsWeb || local.PortalSource) && local.CaptureStatus != null && !local.CaptureStatus.Running ? "screenShare.status.choose" : "screenShare.status.starting");
+            case BasisScreenShare.ShareState.Starting: return BasisLocalization.Get(!BasisScreenShareClient.Available && Basis.Scripts.Networking.BasisNetworkConnection.LocalPlayerIsConnected ? "screenShare.status.unsupportedServer" : local.CaptureStatus != null && local.CaptureStatus.awaiting ? "screenShare.status.webClick" : !local.CameraSource && (BasisScreenShareNative.IsLinux || BasisScreenShareNative.IsAndroid || BasisScreenShareNative.IsWeb || local.PortalSource) && local.CaptureStatus != null && !local.CaptureStatus.Running ? "screenShare.status.choose" : "screenShare.status.starting");
             case BasisScreenShare.ShareState.Idle when BasisScreenShareClient.LockedForMe: return BasisLocalization.Get("screenShare.status.locked");
             case BasisScreenShare.ShareState.Idle: return BasisLocalization.Get(BasisScreenShareClient.Available ? "screenShare.status.idle" : Basis.Scripts.Networking.BasisNetworkConnection.LocalPlayerIsConnected ? "screenShare.status.unsupportedServer" : "screenShare.status.offline");
         }

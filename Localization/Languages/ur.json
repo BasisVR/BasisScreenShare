@@ -31,6 +31,30 @@
       "value": "کوئی ڈسپلے یا ونڈو نہیں ملی"
     },
     {
+      "key": "screenShare.source.camera",
+      "value": "کیمرہ: {0}"
+    },
+    {
+      "key": "screenShare.source.cameraDefault",
+      "value": "کیمرہ"
+    },
+    {
+      "key": "screenShare.error.cameraDenied",
+      "value": "کیمرے تک رسائی کی اجازت نہیں دی گئی۔ کیمرے کی اجازت دیں اور دوبارہ شروع کریں۔"
+    },
+    {
+      "key": "screenShare.error.noCamera",
+      "value": "کوئی کیمرہ نہیں ملا۔"
+    },
+    {
+      "key": "screenShare.error.cameraBusy",
+      "value": "کیمرہ کسی دوسری ایپ کے استعمال میں ہے۔"
+    },
+    {
+      "key": "screenShare.error.cameraNoFrames",
+      "value": "کیمرے نے کوئی تصویر نہیں بھیجی۔ اسے استعمال کرنے والی دوسری ایپس بند کریں اور دوبارہ شروع کریں۔"
+    },
+    {
       "key": "screenShare.refreshSources",
       "value": "فہرست ریفریش کریں"
     },

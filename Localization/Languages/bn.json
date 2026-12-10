@@ -31,6 +31,30 @@
       "value": "কোনো ডিসপ্লে বা উইন্ডো পাওয়া যায়নি"
     },
     {
+      "key": "screenShare.source.camera",
+      "value": "ক্যামেরা: {0}"
+    },
+    {
+      "key": "screenShare.source.cameraDefault",
+      "value": "ক্যামেরা"
+    },
+    {
+      "key": "screenShare.error.cameraDenied",
+      "value": "ক্যামেরা ব্যবহারের অনুমতি দেওয়া হয়নি। ক্যামেরার অনুমতি দিয়ে আবার শুরু করুন।"
+    },
+    {
+      "key": "screenShare.error.noCamera",
+      "value": "কোনো ক্যামেরা পাওয়া যায়নি।"
+    },
+    {
+      "key": "screenShare.error.cameraBusy",
+      "value": "ক্যামেরাটি অন্য একটি অ্যাপ ব্যবহার করছে।"
+    },
+    {
+      "key": "screenShare.error.cameraNoFrames",
+      "value": "ক্যামেরা কোনো ছবি পাঠায়নি। এটি ব্যবহার করা অন্য অ্যাপ বন্ধ করে আবার শুরু করুন।"
+    },
+    {
       "key": "screenShare.refreshSources",
       "value": "তালিকা রিফ্রেশ করুন"
     },

@@ -31,6 +31,30 @@
       "value": "Nessun display o finestra trovato"
     },
     {
+      "key": "screenShare.source.camera",
+      "value": "Fotocamera: {0}"
+    },
+    {
+      "key": "screenShare.source.cameraDefault",
+      "value": "Fotocamera"
+    },
+    {
+      "key": "screenShare.error.cameraDenied",
+      "value": "L'accesso alla fotocamera non è stato consentito. Consenti la fotocamera e riprova."
+    },
+    {
+      "key": "screenShare.error.noCamera",
+      "value": "Nessuna fotocamera trovata."
+    },
+    {
+      "key": "screenShare.error.cameraBusy",
+      "value": "La fotocamera è in uso da un'altra app."
+    },
+    {
+      "key": "screenShare.error.cameraNoFrames",
+      "value": "La fotocamera non ha inviato immagini. Chiudi le altre app che la usano e riprova."
+    },
+    {
       "key": "screenShare.refreshSources",
       "value": "Aggiorna elenco"
     },

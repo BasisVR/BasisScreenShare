@@ -31,6 +31,30 @@
       "value": "Nenhum monitor ou janela encontrado"
     },
     {
+      "key": "screenShare.source.camera",
+      "value": "Câmera: {0}"
+    },
+    {
+      "key": "screenShare.source.cameraDefault",
+      "value": "Câmera"
+    },
+    {
+      "key": "screenShare.error.cameraDenied",
+      "value": "O acesso à câmera não foi permitido. Permita a câmera e comece de novo."
+    },
+    {
+      "key": "screenShare.error.noCamera",
+      "value": "Nenhuma câmera encontrada."
+    },
+    {
+      "key": "screenShare.error.cameraBusy",
+      "value": "A câmera está sendo usada por outro app."
+    },
+    {
+      "key": "screenShare.error.cameraNoFrames",
+      "value": "A câmera não enviou imagens. Feche outros apps que a usam e comece de novo."
+    },
+    {
       "key": "screenShare.refreshSources",
       "value": "Atualizar lista"
     },

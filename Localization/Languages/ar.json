@@ -31,6 +31,30 @@
       "value": "لم يتم العثور على شاشات أو نوافذ"
     },
     {
+      "key": "screenShare.source.camera",
+      "value": "الكاميرا: {0}"
+    },
+    {
+      "key": "screenShare.source.cameraDefault",
+      "value": "الكاميرا"
+    },
+    {
+      "key": "screenShare.error.cameraDenied",
+      "value": "لم يُسمح بالوصول إلى الكاميرا. اسمح بالكاميرا وابدأ من جديد."
+    },
+    {
+      "key": "screenShare.error.noCamera",
+      "value": "لم يتم العثور على كاميرا."
+    },
+    {
+      "key": "screenShare.error.cameraBusy",
+      "value": "الكاميرا قيد الاستخدام من تطبيق آخر."
+    },
+    {
+      "key": "screenShare.error.cameraNoFrames",
+      "value": "لم ترسل الكاميرا أي صور. أغلق التطبيقات الأخرى التي تستخدمها وابدأ من جديد."
+    },
+    {
       "key": "screenShare.refreshSources",
       "value": "تحديث القائمة"
     },

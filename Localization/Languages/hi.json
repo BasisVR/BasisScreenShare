@@ -31,6 +31,30 @@
       "value": "कोई डिस्प्ले या विंडो नहीं मिली"
     },
     {
+      "key": "screenShare.source.camera",
+      "value": "कैमरा: {0}"
+    },
+    {
+      "key": "screenShare.source.cameraDefault",
+      "value": "कैमरा"
+    },
+    {
+      "key": "screenShare.error.cameraDenied",
+      "value": "कैमरा एक्सेस की अनुमति नहीं दी गई। कैमरे की अनुमति दें और फिर से शुरू करें।"
+    },
+    {
+      "key": "screenShare.error.noCamera",
+      "value": "कोई कैमरा नहीं मिला।"
+    },
+    {
+      "key": "screenShare.error.cameraBusy",
+      "value": "कैमरा किसी दूसरे ऐप द्वारा उपयोग में है।"
+    },
+    {
+      "key": "screenShare.error.cameraNoFrames",
+      "value": "कैमरे ने कोई तस्वीर नहीं भेजी। इसे इस्तेमाल कर रहे दूसरे ऐप बंद करें और फिर से शुरू करें।"
+    },
+    {
       "key": "screenShare.refreshSources",
       "value": "सूची रिफ़्रेश करें"
     },
