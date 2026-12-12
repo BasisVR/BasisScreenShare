@@ -196,7 +196,7 @@ public partial class BasisScreenSharePanelProvider : BasisMenuActionProvider<Bas
         foreach (BasisScreenShareNative.Source source in sources)
         {
             ids.Add(source.id);
-            string label = source.IsCamera ? BasisLocalization.Get("screenShare.source.camera", string.IsNullOrEmpty(source.name) ? BasisLocalization.Get("screenShare.source.cameraDefault") : source.name) : source.IsPortal ? BasisLocalization.Get(BasisScreenShareNative.IsWeb ? "screenShare.source.browser" : "screenShare.source.portal") : source.IsMonitor ? BasisLocalization.Get("screenShare.source.display", source.name, source.width, source.height) : source.name;
+            string label = SourceLabel(source);
             labels.Add(label.Length > 60 ? label.Substring(0, 57) + "..." : label);
         }
         if (ids.Count == 0)
@@ -227,8 +227,21 @@ public partial class BasisScreenSharePanelProvider : BasisMenuActionProvider<Bas
     {
         BasisScreenShare local = BasisScreenShareClient.Local;
         if (local == null) return;
-        if (local.State == BasisScreenShare.ShareState.Idle || local.State == BasisScreenShare.ShareState.Error) local.StartSharing(Selected());
-        else local.StopSharing();
+        if (local.State == BasisScreenShare.ShareState.Idle || local.State == BasisScreenShare.ShareState.Error)
+        {
+            BasisScreenShareNative.Source source = Selected();
+            ConfirmShare(source, () =>
+            {
+                if (BasisScreenShareClient.Local != local || !(local.State == BasisScreenShare.ShareState.Idle || local.State == BasisScreenShare.ShareState.Error))
+                {
+                    return;
+                }
+                local.StartSharing(source);
+                Refresh();
+            }, null);
+            return;
+        }
+        local.StopSharing();
         Refresh();
     }
 
@@ -237,8 +250,54 @@ public partial class BasisScreenSharePanelProvider : BasisMenuActionProvider<Bas
         BasisScreenShare local = BasisScreenShareClient.Local;
         BasisScreenShareNative.Source next = Selected();
         if (local == null || next == null || !local.IsSharing || next.id == local.SourceId) return;
-        local.Recast(next);
-        Refresh();
+        ConfirmShare(next, () =>
+        {
+            if (BasisScreenShareClient.Local != local || !local.IsSharing || next.id == local.SourceId)
+            {
+                return;
+            }
+            local.Recast(next);
+            Refresh();
+        }, () =>
+        {
+            if (sourceDropdown != null && BasisScreenShareClient.Local == local && local.IsSharing)
+            {
+                sourceDropdown.SetValueWithoutNotify(local.SourceId);
+            }
+        });
+    }
+
+    static string SourceLabel(BasisScreenShareNative.Source source) => source.IsCamera ? BasisLocalization.Get("screenShare.source.camera", string.IsNullOrEmpty(source.name) ? BasisLocalization.Get("screenShare.source.cameraDefault") : source.name) : source.IsPortal ? BasisLocalization.Get(BasisScreenShareNative.IsWeb ? "screenShare.source.browser" : "screenShare.source.portal") : source.IsMonitor ? BasisLocalization.Get("screenShare.source.display", source.name, source.width, source.height) : source.name;
+
+    static void ConfirmShare(BasisScreenShareNative.Source source, System.Action onConfirm, System.Action onCancel)
+    {
+        BasisMenuBase<BasisMainMenu> menu = BasisMenuBase<BasisMainMenu>.Instance;
+        if (source == null)
+        {
+            onConfirm?.Invoke();
+            return;
+        }
+        if (menu == null || (menu.Dialogue && !menu.Dialogue.IsReleased))
+        {
+            onCancel?.Invoke();
+            return;
+        }
+        string name = SourceLabel(source);
+        if (string.IsNullOrEmpty(name))
+        {
+            name = BasisLocalization.Get("screenShare.confirm.unnamed");
+        }
+        menu.OpenDialogue(BasisLocalization.Get("screenShare.confirm.title"), BasisLocalization.Get("screenShare.confirm.body", name), BasisLocalization.Get("screenShare.confirm.accept"), BasisLocalization.Get("ui.cancel"), accepted =>
+        {
+            if (accepted)
+            {
+                onConfirm?.Invoke();
+            }
+            else
+            {
+                onCancel?.Invoke();
+            }
+        });
     }
 
     void OnShowOnChanged(string id)

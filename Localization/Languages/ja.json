@@ -151,6 +151,22 @@
       "value": "共有を開始"
     },
     {
+      "key": "screenShare.confirm.title",
+      "value": "共有を開始しますか？"
+    },
+    {
+      "key": "screenShare.confirm.body",
+      "value": "{0} を共有してもよろしいですか？スクリーンの近くにいる全員に表示されます。"
+    },
+    {
+      "key": "screenShare.confirm.accept",
+      "value": "共有"
+    },
+    {
+      "key": "screenShare.confirm.unnamed",
+      "value": "このソース"
+    },
+    {
       "key": "screenShare.stop",
       "value": "共有を停止"
     },

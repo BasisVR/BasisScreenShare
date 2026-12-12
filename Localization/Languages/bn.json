@@ -151,6 +151,22 @@
       "value": "শেয়ার শুরু করুন"
     },
     {
+      "key": "screenShare.confirm.title",
+      "value": "শেয়ার শুরু করবেন?"
+    },
+    {
+      "key": "screenShare.confirm.body",
+      "value": "আপনি কি নিশ্চিত যে {0} শেয়ার করতে চান? আপনার স্ক্রিনের কাছে থাকা সবাই এটি দেখবে।"
+    },
+    {
+      "key": "screenShare.confirm.accept",
+      "value": "শেয়ার করুন"
+    },
+    {
+      "key": "screenShare.confirm.unnamed",
+      "value": "এই উৎস"
+    },
+    {
       "key": "screenShare.stop",
       "value": "শেয়ার বন্ধ করুন"
     },

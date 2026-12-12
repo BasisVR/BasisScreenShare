@@ -151,6 +151,22 @@
       "value": "Start Sharing"
     },
     {
+      "key": "screenShare.confirm.title",
+      "value": "Start Sharing?"
+    },
+    {
+      "key": "screenShare.confirm.body",
+      "value": "Are you sure you want to share {0}? Everyone near your screen will see it."
+    },
+    {
+      "key": "screenShare.confirm.accept",
+      "value": "Share"
+    },
+    {
+      "key": "screenShare.confirm.unnamed",
+      "value": "this source"
+    },
+    {
       "key": "screenShare.stop",
       "value": "Stop Sharing"
     },

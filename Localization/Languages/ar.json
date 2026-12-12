@@ -151,6 +151,22 @@
       "value": "بدء المشاركة"
     },
     {
+      "key": "screenShare.confirm.title",
+      "value": "بدء المشاركة؟"
+    },
+    {
+      "key": "screenShare.confirm.body",
+      "value": "هل أنت متأكد أنك تريد مشاركة {0}؟ سيراها كل من بالقرب من شاشتك."
+    },
+    {
+      "key": "screenShare.confirm.accept",
+      "value": "مشاركة"
+    },
+    {
+      "key": "screenShare.confirm.unnamed",
+      "value": "هذا المصدر"
+    },
+    {
       "key": "screenShare.stop",
       "value": "إيقاف المشاركة"
     },

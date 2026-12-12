@@ -151,6 +151,22 @@
       "value": "Delen starten"
     },
     {
+      "key": "screenShare.confirm.title",
+      "value": "Delen starten?"
+    },
+    {
+      "key": "screenShare.confirm.body",
+      "value": "Weet je zeker dat je {0} wilt delen? Iedereen bij je scherm ziet het."
+    },
+    {
+      "key": "screenShare.confirm.accept",
+      "value": "Delen"
+    },
+    {
+      "key": "screenShare.confirm.unnamed",
+      "value": "deze bron"
+    },
+    {
       "key": "screenShare.stop",
       "value": "Delen stoppen"
     },
