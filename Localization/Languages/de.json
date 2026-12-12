@@ -151,6 +151,22 @@
       "value": "Freigabe starten"
     },
     {
+      "key": "screenShare.confirm.title",
+      "value": "Freigabe starten?"
+    },
+    {
+      "key": "screenShare.confirm.body",
+      "value": "Möchtest du {0} wirklich freigeben? Alle in der Nähe deines Bildschirms werden es sehen."
+    },
+    {
+      "key": "screenShare.confirm.accept",
+      "value": "Freigeben"
+    },
+    {
+      "key": "screenShare.confirm.unnamed",
+      "value": "diese Quelle"
+    },
+    {
       "key": "screenShare.stop",
       "value": "Freigabe beenden"
     },

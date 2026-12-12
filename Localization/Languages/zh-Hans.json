@@ -151,6 +151,22 @@
       "value": "开始共享"
     },
     {
+      "key": "screenShare.confirm.title",
+      "value": "开始共享？"
+    },
+    {
+      "key": "screenShare.confirm.body",
+      "value": "确定要共享 {0} 吗？你屏幕附近的所有人都能看到。"
+    },
+    {
+      "key": "screenShare.confirm.accept",
+      "value": "共享"
+    },
+    {
+      "key": "screenShare.confirm.unnamed",
+      "value": "此来源"
+    },
+    {
       "key": "screenShare.stop",
       "value": "停止共享"
     },

@@ -151,6 +151,22 @@
       "value": "Начать демонстрацию"
     },
     {
+      "key": "screenShare.confirm.title",
+      "value": "Начать демонстрацию?"
+    },
+    {
+      "key": "screenShare.confirm.body",
+      "value": "Вы уверены, что хотите показать {0}? Это увидят все рядом с вашим экраном."
+    },
+    {
+      "key": "screenShare.confirm.accept",
+      "value": "Показать"
+    },
+    {
+      "key": "screenShare.confirm.unnamed",
+      "value": "этот источник"
+    },
+    {
       "key": "screenShare.stop",
       "value": "Остановить демонстрацию"
     },

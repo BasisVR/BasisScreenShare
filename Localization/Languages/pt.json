@@ -151,6 +151,22 @@
       "value": "Iniciar compartilhamento"
     },
     {
+      "key": "screenShare.confirm.title",
+      "value": "Iniciar compartilhamento?"
+    },
+    {
+      "key": "screenShare.confirm.body",
+      "value": "Tem certeza de que deseja compartilhar {0}? Todos perto da sua tela verão."
+    },
+    {
+      "key": "screenShare.confirm.accept",
+      "value": "Compartilhar"
+    },
+    {
+      "key": "screenShare.confirm.unnamed",
+      "value": "esta fonte"
+    },
+    {
       "key": "screenShare.stop",
       "value": "Parar compartilhamento"
     },

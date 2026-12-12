@@ -262,6 +262,11 @@ public static partial class BasisScreenShareWorldScreens
         {
             return false;
         }
+        if (player.GetComponent<BasisScreenShare>() != null || !IsWorldPlayer(player))
+        {
+            BasisDebug.LogWarning($"[ScreenShare] '{Label(player)}' is not a world screen; a screen share only shows on one.", BasisDebug.LogTag.Video);
+            return false;
+        }
         for (int i = bindings.Count - 1; i >= 0; i--)
         {
             Binding existing = bindings[i];
