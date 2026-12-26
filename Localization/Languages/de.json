@@ -361,6 +361,94 @@
     {
       "key": "screenShare.error.pluginMissing",
       "value": "Das Medien-Plugin dieses Builds kann keine Bildschirme teilen. Baue das Plugin für diese Plattform neu."
+    },
+    {
+      "key": "screenShare.error.unsupportedLinux",
+      "value": "Zum Teilen deines Bildschirms unter Linux werden PipeWire und xdg-desktop-portal mit einem ScreenCast-Backend (xdg-desktop-portal-gnome, -kde oder -wlr) benötigt. Bildschirme anderer kannst du trotzdem ansehen."
+    },
+    {
+      "key": "screenShare.error.unsupportedMac",
+      "value": "Zum Teilen deines Bildschirms unter macOS werden macOS 12.3 oder neuer und die Berechtigung zur Bildschirmaufnahme benötigt. Aktiviere Basis unter Systemeinstellungen > Datenschutz & Sicherheit > Bildschirmaufnahme und starte Basis dann neu. Bildschirme anderer kannst du trotzdem ansehen."
+    },
+    {
+      "key": "screenShare.error.macPermission",
+      "value": "Basis darf den Bildschirm nicht aufnehmen. Aktiviere Basis unter Systemeinstellungen > Datenschutz & Sicherheit > Bildschirmaufnahme und starte Basis dann neu."
+    },
+    {
+      "key": "screenShare.error.macAudioVersion",
+      "value": "zum Teilen des Computertons unter macOS wird macOS 13 oder neuer benötigt"
+    },
+    {
+      "key": "screenShare.error.unsupportedAndroid",
+      "value": "Dieses Gerät erlaubt Apps nicht, den Bildschirm zu teilen. Bildschirme anderer kannst du trotzdem ansehen."
+    },
+    {
+      "key": "screenShare.error.androidDenied",
+      "value": "Die Bildschirmfreigabe wurde nicht erlaubt. Starte erneut und erlaube sie in der Systemabfrage."
+    },
+    {
+      "key": "screenShare.error.androidUnavailable",
+      "value": "Dieses Gerät erlaubt Apps nicht, den Bildschirm zu teilen. Headsets wie die Quest bieten dies möglicherweise nicht an."
+    },
+    {
+      "key": "screenShare.error.androidNoAnswer",
+      "value": "Die Systemabfrage zum Teilen deines Bildschirms wurde nicht beantwortet. Nimm das Headset ab oder sieh auf dem Bildschirm des Geräts nach und starte dann erneut."
+    },
+    {
+      "key": "screenShare.error.androidNoFrames",
+      "value": "Die Bildschirmfreigabe wurde erlaubt, aber das Gerät hat kein Bild gesendet. Möglicherweise unterstützt dieses Gerät keine Bildschirmfreigabe."
+    },
+    {
+      "key": "screenShare.error.androidStopped",
+      "value": "Die Bildschirmfreigabe wurde vom System oder über die Benachrichtigung beendet."
+    },
+    {
+      "key": "screenShare.error.androidEncoder",
+      "value": "Der Video-Encoder dieses Geräts konnte nicht gestartet werden."
+    },
+    {
+      "key": "screenShare.error.androidAudioPermission",
+      "value": "Basis benötigt die Mikrofonberechtigung, um den Ton anderer Apps aufzunehmen"
+    },
+    {
+      "key": "screenShare.error.androidAudio",
+      "value": "dieses Gerät konnte den Ton anderer Apps nicht aufnehmen"
+    },
+    {
+      "key": "screenShare.error.unsupportedWeb",
+      "value": "Dieser Browser kann seinen Bildschirm nicht teilen. Für die Bildschirmfreigabe im Web-Player wird ein Desktop-Browser mit Bildschirmaufnahme und WebCodecs-Videokodierung benötigt, etwa ein aktueller Chrome, Edge oder Firefox. Bildschirme anderer kannst du trotzdem ansehen, wenn der Browser sie dekodieren kann."
+    },
+    {
+      "key": "screenShare.error.viewUnsupportedWeb",
+      "value": "Dieser Browser kann keine Bildschirmfreigaben anzeigen: Er hat keinen WebCodecs-Videodecoder."
+    },
+    {
+      "key": "screenShare.error.webDenied",
+      "value": "Die Bildschirmfreigabe wurde nicht erlaubt. Starte erneut und wähle in der Abfrage des Browsers, was du teilen möchtest."
+    },
+    {
+      "key": "screenShare.error.webStopped",
+      "value": "Die Freigabe wurde im Browser beendet."
+    },
+    {
+      "key": "screenShare.error.webEncoder",
+      "value": "Der Video-Encoder dieses Browsers konnte nicht gestartet werden."
+    },
+    {
+      "key": "screenShare.error.webNoAudio",
+      "value": "der Browser hat keinen Ton geteilt. Aktiviere in der Abfrage des Browsers die Option zum Teilen von Audio (nur manche Browser und Quellen bieten sie an)"
+    },
+    {
+      "key": "screenShare.error.webNoAudioEncoder",
+      "value": "dieser Browser kann den geteilten Ton nicht kodieren"
+    },
+    {
+      "key": "screenShare.status.webClick",
+      "value": "Klicke auf diese Seite oder drücke eine Taste, um auszuwählen, was du teilen möchtest…"
+    },
+    {
+      "key": "screenShare.source.browser",
+      "value": "Tab, Fenster oder Bildschirm (Auswahl in der Browser-Abfrage)"
     }
   ]
 }

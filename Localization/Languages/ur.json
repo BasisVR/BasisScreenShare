@@ -361,6 +361,94 @@
     {
       "key": "screenShare.error.pluginMissing",
       "value": "اس بلڈ کا میڈیا پلگ ان اسکرین شیئر نہیں کر سکتا۔ اس پلیٹ فارم کے لیے پلگ ان دوبارہ بلڈ کریں۔"
+    },
+    {
+      "key": "screenShare.error.unsupportedLinux",
+      "value": "Linux پر اسکرین شیئر کرنے کے لیے PipeWire اور ScreenCast بیک اینڈ والا xdg-desktop-portal درکار ہے (xdg-desktop-portal-gnome، ‎-kde یا ‎-wlr)۔ آپ اب بھی دوسروں کی اسکرینیں دیکھ سکتے ہیں۔"
+    },
+    {
+      "key": "screenShare.error.unsupportedMac",
+      "value": "macOS پر اسکرین شیئر کرنے کے لیے macOS 12.3 یا اس کے بعد کا ورژن اور اسکرین ریکارڈنگ کی اجازت درکار ہے۔ System Settings > Privacy & Security > Screen Recording میں Basis کو آن کریں، پھر Basis دوبارہ شروع کریں۔ آپ اب بھی دوسروں کی اسکرینیں دیکھ سکتے ہیں۔"
+    },
+    {
+      "key": "screenShare.error.macPermission",
+      "value": "Basis کو اسکرین ریکارڈ کرنے کی اجازت نہیں ہے۔ System Settings > Privacy & Security > Screen Recording میں Basis کو آن کریں، پھر Basis دوبارہ شروع کریں۔"
+    },
+    {
+      "key": "screenShare.error.macAudioVersion",
+      "value": "macOS پر کمپیوٹر آڈیو شیئر کرنے کے لیے macOS 13 یا اس کے بعد کا ورژن درکار ہے"
+    },
+    {
+      "key": "screenShare.error.unsupportedAndroid",
+      "value": "یہ ڈیوائس ایپس کو اسکرین شیئر نہیں کرنے دیتی۔ آپ اب بھی دوسروں کی اسکرینیں دیکھ سکتے ہیں۔"
+    },
+    {
+      "key": "screenShare.error.androidDenied",
+      "value": "اسکرین شیئرنگ کی اجازت نہیں ملی۔ دوبارہ شروع کریں اور سسٹم کے پرامپٹ میں اجازت دیں۔"
+    },
+    {
+      "key": "screenShare.error.androidUnavailable",
+      "value": "یہ ڈیوائس ایپس کو اسکرین شیئر نہیں کرنے دیتی۔ ہو سکتا ہے Quest جیسے ہیڈسیٹس میں یہ سہولت نہ ہو۔"
+    },
+    {
+      "key": "screenShare.error.androidNoAnswer",
+      "value": "اسکرین شیئر کرنے کے سسٹم پرامپٹ کا جواب نہیں ملا۔ ہیڈسیٹ اتاریں یا ڈیوائس کی اسکرین دیکھیں، پھر دوبارہ شروع کریں۔"
+    },
+    {
+      "key": "screenShare.error.androidNoFrames",
+      "value": "اسکرین شیئرنگ کی اجازت مل گئی لیکن ڈیوائس نے کوئی تصویر نہیں بھیجی۔ ہو سکتا ہے یہ ڈیوائس اسکرین شیئرنگ کو سپورٹ نہ کرتی ہو۔"
+    },
+    {
+      "key": "screenShare.error.androidStopped",
+      "value": "اسکرین شیئرنگ سسٹم کی طرف سے یا نوٹیفکیشن سے روک دی گئی۔"
+    },
+    {
+      "key": "screenShare.error.androidEncoder",
+      "value": "اس ڈیوائس کا ویڈیو اینکوڈر شروع نہیں ہو سکا۔"
+    },
+    {
+      "key": "screenShare.error.androidAudioPermission",
+      "value": "دوسری ایپس کی آواز کیپچر کرنے کے لیے Basis کو مائیکروفون کی اجازت درکار ہے"
+    },
+    {
+      "key": "screenShare.error.androidAudio",
+      "value": "یہ ڈیوائس دوسری ایپس کی آواز کیپچر نہیں کر سکی"
+    },
+    {
+      "key": "screenShare.error.unsupportedWeb",
+      "value": "یہ براؤزر اپنی اسکرین شیئر نہیں کر سکتا۔ ویب پلیئر میں اسکرین شیئرنگ کے لیے ایسا ڈیسک ٹاپ براؤزر درکار ہے جس میں اسکرین کیپچر اور WebCodecs ویڈیو اینکوڈنگ ہو، جیسے Chrome، Edge یا Firefox کا نیا ورژن۔ اگر براؤزر ڈی کوڈ کر سکے تو آپ اب بھی دوسروں کی اسکرینیں دیکھ سکتے ہیں۔"
+    },
+    {
+      "key": "screenShare.error.viewUnsupportedWeb",
+      "value": "یہ براؤزر اسکرین شیئر نہیں دکھا سکتا: اس میں WebCodecs ویڈیو ڈیکوڈر نہیں ہے۔"
+    },
+    {
+      "key": "screenShare.error.webDenied",
+      "value": "اسکرین شیئرنگ کی اجازت نہیں ملی۔ دوبارہ شروع کریں اور براؤزر کے پرامپٹ میں منتخب کریں کہ کیا شیئر کرنا ہے۔"
+    },
+    {
+      "key": "screenShare.error.webStopped",
+      "value": "شیئرنگ براؤزر سے روک دی گئی۔"
+    },
+    {
+      "key": "screenShare.error.webEncoder",
+      "value": "اس براؤزر کا ویڈیو اینکوڈر شروع نہیں ہو سکا۔"
+    },
+    {
+      "key": "screenShare.error.webNoAudio",
+      "value": "براؤزر نے کوئی آواز شیئر نہیں کی۔ براؤزر کے پرامپٹ میں آڈیو شیئر کرنے کا آپشن منتخب کریں (یہ صرف کچھ براؤزرز اور ذرائع میں ملتا ہے)"
+    },
+    {
+      "key": "screenShare.error.webNoAudioEncoder",
+      "value": "یہ براؤزر شیئر کی گئی آواز کو اینکوڈ نہیں کر سکتا"
+    },
+    {
+      "key": "screenShare.status.webClick",
+      "value": "کیا شیئر کرنا ہے یہ منتخب کرنے کے لیے اس صفحے پر کلک کریں یا کوئی کلید دبائیں…"
+    },
+    {
+      "key": "screenShare.source.browser",
+      "value": "ٹیب، ونڈو یا اسکرین (براؤزر کے پرامپٹ میں منتخب کریں)"
     }
   ]
 }

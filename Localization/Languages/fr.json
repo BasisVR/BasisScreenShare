@@ -361,6 +361,94 @@
     {
       "key": "screenShare.error.pluginMissing",
       "value": "Le module multimédia de cette version ne peut pas partager l'écran. Recompilez le module pour cette plateforme."
+    },
+    {
+      "key": "screenShare.error.unsupportedLinux",
+      "value": "Le partage d'écran sous Linux nécessite PipeWire et xdg-desktop-portal avec un backend ScreenCast (xdg-desktop-portal-gnome, -kde ou -wlr). Vous pouvez toujours regarder les écrans des autres."
+    },
+    {
+      "key": "screenShare.error.unsupportedMac",
+      "value": "Le partage d'écran sous macOS nécessite macOS 12.3 ou version ultérieure et l'autorisation Enregistrement de l'écran. Activez Basis dans Réglages Système > Confidentialité et sécurité > Enregistrement de l'écran, puis redémarrez Basis. Vous pouvez toujours regarder les écrans des autres."
+    },
+    {
+      "key": "screenShare.error.macPermission",
+      "value": "Basis n'est pas autorisé à enregistrer l'écran. Activez Basis dans Réglages Système > Confidentialité et sécurité > Enregistrement de l'écran, puis redémarrez Basis."
+    },
+    {
+      "key": "screenShare.error.macAudioVersion",
+      "value": "le partage du son de l'ordinateur sous macOS nécessite macOS 13 ou version ultérieure"
+    },
+    {
+      "key": "screenShare.error.unsupportedAndroid",
+      "value": "Cet appareil ne permet pas aux applications de partager l'écran. Vous pouvez toujours regarder les écrans des autres."
+    },
+    {
+      "key": "screenShare.error.androidDenied",
+      "value": "Le partage d'écran n'a pas été autorisé. Recommencez et choisissez de l'autoriser dans l'invite du système."
+    },
+    {
+      "key": "screenShare.error.androidUnavailable",
+      "value": "Cet appareil ne permet pas aux applications de partager l'écran. Des casques comme le Quest peuvent ne pas le proposer."
+    },
+    {
+      "key": "screenShare.error.androidNoAnswer",
+      "value": "L'invite du système pour partager votre écran est restée sans réponse. Retirez le casque ou regardez l'écran de l'appareil, puis recommencez."
+    },
+    {
+      "key": "screenShare.error.androidNoFrames",
+      "value": "Le partage d'écran a été autorisé, mais l'appareil n'a envoyé aucune image. Il ne prend peut-être pas en charge le partage d'écran."
+    },
+    {
+      "key": "screenShare.error.androidStopped",
+      "value": "Le partage d'écran a été arrêté par le système ou depuis la notification."
+    },
+    {
+      "key": "screenShare.error.androidEncoder",
+      "value": "L'encodeur vidéo de cet appareil n'a pas pu démarrer."
+    },
+    {
+      "key": "screenShare.error.androidAudioPermission",
+      "value": "Basis a besoin de l'autorisation du microphone pour capturer le son des autres applications"
+    },
+    {
+      "key": "screenShare.error.androidAudio",
+      "value": "cet appareil n'a pas pu capturer le son des autres applications"
+    },
+    {
+      "key": "screenShare.error.unsupportedWeb",
+      "value": "Ce navigateur ne peut pas partager son écran. Le partage d'écran dans le lecteur web nécessite un navigateur de bureau avec capture d'écran et encodage vidéo WebCodecs, comme une version récente de Chrome, Edge ou Firefox. Vous pouvez toujours regarder les écrans des autres si le navigateur peut les décoder."
+    },
+    {
+      "key": "screenShare.error.viewUnsupportedWeb",
+      "value": "Ce navigateur ne peut pas afficher les partages d'écran : il n'a pas de décodeur vidéo WebCodecs."
+    },
+    {
+      "key": "screenShare.error.webDenied",
+      "value": "Le partage d'écran n'a pas été autorisé. Recommencez et choisissez quoi partager dans l'invite du navigateur."
+    },
+    {
+      "key": "screenShare.error.webStopped",
+      "value": "Le partage a été arrêté depuis le navigateur."
+    },
+    {
+      "key": "screenShare.error.webEncoder",
+      "value": "L'encodeur vidéo de ce navigateur n'a pas pu démarrer."
+    },
+    {
+      "key": "screenShare.error.webNoAudio",
+      "value": "le navigateur n'a partagé aucun son. Cochez l'option de partage audio dans l'invite du navigateur (seuls certains navigateurs et certaines sources la proposent)"
+    },
+    {
+      "key": "screenShare.error.webNoAudioEncoder",
+      "value": "ce navigateur ne peut pas encoder le son partagé"
+    },
+    {
+      "key": "screenShare.status.webClick",
+      "value": "Cliquez ou appuyez sur une touche dans cette page pour choisir quoi partager…"
+    },
+    {
+      "key": "screenShare.source.browser",
+      "value": "Onglet, fenêtre ou écran (à choisir dans l'invite du navigateur)"
     }
   ]
 }

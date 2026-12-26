@@ -361,6 +361,94 @@
     {
       "key": "screenShare.error.pluginMissing",
       "value": "De mediaplugin van deze build kan geen scherm delen. Bouw de plugin opnieuw voor dit platform."
+    },
+    {
+      "key": "screenShare.error.unsupportedLinux",
+      "value": "Voor het delen van je scherm op Linux zijn PipeWire en xdg-desktop-portal met een ScreenCast-backend (xdg-desktop-portal-gnome, -kde of -wlr) nodig. Je kunt nog steeds schermen van anderen bekijken."
+    },
+    {
+      "key": "screenShare.error.unsupportedMac",
+      "value": "Voor het delen van je scherm op macOS zijn macOS 12.3 of later en toestemming voor schermopname nodig. Zet Basis aan in Systeeminstellingen > Privacy en beveiliging > Schermopname en start Basis daarna opnieuw. Je kunt nog steeds schermen van anderen bekijken."
+    },
+    {
+      "key": "screenShare.error.macPermission",
+      "value": "Basis mag het scherm niet opnemen. Zet Basis aan in Systeeminstellingen > Privacy en beveiliging > Schermopname en start Basis daarna opnieuw."
+    },
+    {
+      "key": "screenShare.error.macAudioVersion",
+      "value": "voor het delen van computergeluid op macOS is macOS 13 of later nodig"
+    },
+    {
+      "key": "screenShare.error.unsupportedAndroid",
+      "value": "Dit apparaat staat niet toe dat apps het scherm delen. Je kunt nog steeds schermen van anderen bekijken."
+    },
+    {
+      "key": "screenShare.error.androidDenied",
+      "value": "Scherm delen is niet toegestaan. Begin opnieuw en sta het toe in de systeemmelding."
+    },
+    {
+      "key": "screenShare.error.androidUnavailable",
+      "value": "Dit apparaat staat niet toe dat apps het scherm delen. Headsets zoals de Quest bieden dit mogelijk niet aan."
+    },
+    {
+      "key": "screenShare.error.androidNoAnswer",
+      "value": "De systeemmelding om je scherm te delen is niet beantwoord. Zet de headset af of kijk op het scherm van het apparaat en begin daarna opnieuw."
+    },
+    {
+      "key": "screenShare.error.androidNoFrames",
+      "value": "Scherm delen is toegestaan, maar het apparaat stuurde geen beeld. Mogelijk ondersteunt dit apparaat scherm delen niet."
+    },
+    {
+      "key": "screenShare.error.androidStopped",
+      "value": "Scherm delen is gestopt door het systeem of via de melding."
+    },
+    {
+      "key": "screenShare.error.androidEncoder",
+      "value": "De video-encoder van dit apparaat kon niet starten."
+    },
+    {
+      "key": "screenShare.error.androidAudioPermission",
+      "value": "Basis heeft toegang tot de microfoon nodig om het geluid van andere apps op te nemen"
+    },
+    {
+      "key": "screenShare.error.androidAudio",
+      "value": "dit apparaat kon het geluid van andere apps niet opnemen"
+    },
+    {
+      "key": "screenShare.error.unsupportedWeb",
+      "value": "Deze browser kan zijn scherm niet delen. Voor scherm delen in de webplayer is een desktopbrowser met schermopname en WebCodecs-videocodering nodig, zoals een recente Chrome, Edge of Firefox. Je kunt nog steeds schermen van anderen bekijken als de browser ze kan decoderen."
+    },
+    {
+      "key": "screenShare.error.viewUnsupportedWeb",
+      "value": "Deze browser kan geen gedeelde schermen tonen: er is geen WebCodecs-videodecoder."
+    },
+    {
+      "key": "screenShare.error.webDenied",
+      "value": "Scherm delen is niet toegestaan. Begin opnieuw en kies in de browsermelding wat je wilt delen."
+    },
+    {
+      "key": "screenShare.error.webStopped",
+      "value": "Het delen is gestopt vanuit de browser."
+    },
+    {
+      "key": "screenShare.error.webEncoder",
+      "value": "De video-encoder van deze browser kon niet starten."
+    },
+    {
+      "key": "screenShare.error.webNoAudio",
+      "value": "de browser deelde geen geluid. Vink in de browsermelding de optie aan om audio te delen (alleen sommige browsers en bronnen bieden die aan)"
+    },
+    {
+      "key": "screenShare.error.webNoAudioEncoder",
+      "value": "deze browser kan het gedeelde geluid niet coderen"
+    },
+    {
+      "key": "screenShare.status.webClick",
+      "value": "Klik op deze pagina of druk op een toets om te kiezen wat je wilt delen…"
+    },
+    {
+      "key": "screenShare.source.browser",
+      "value": "Tabblad, venster of scherm (te kiezen in de browsermelding)"
     }
   ]
 }

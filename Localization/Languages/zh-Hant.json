@@ -361,6 +361,94 @@
     {
       "key": "screenShare.error.pluginMissing",
       "value": "此版本的媒體外掛不支援螢幕分享。請為此平台重新建置外掛。"
+    },
+    {
+      "key": "screenShare.error.unsupportedLinux",
+      "value": "在 Linux 上分享螢幕需要 PipeWire，以及具備 ScreenCast 後端的 xdg-desktop-portal（xdg-desktop-portal-gnome、-kde 或 -wlr）。你仍可觀看他人的螢幕。"
+    },
+    {
+      "key": "screenShare.error.unsupportedMac",
+      "value": "在 macOS 上分享螢幕需要 macOS 12.3 或更新版本，以及「螢幕錄製」權限。請在「系統設定 > 隱私權與安全性 > 螢幕錄製」中開啟 Basis，然後重新啟動 Basis。你仍可觀看他人的螢幕。"
+    },
+    {
+      "key": "screenShare.error.macPermission",
+      "value": "Basis 未獲准錄製螢幕。請在「系統設定 > 隱私權與安全性 > 螢幕錄製」中開啟 Basis，然後重新啟動 Basis。"
+    },
+    {
+      "key": "screenShare.error.macAudioVersion",
+      "value": "在 macOS 上分享電腦音訊需要 macOS 13 或更新版本"
+    },
+    {
+      "key": "screenShare.error.unsupportedAndroid",
+      "value": "此裝置不允許應用程式分享螢幕。你仍可觀看他人的螢幕。"
+    },
+    {
+      "key": "screenShare.error.androidDenied",
+      "value": "未允許螢幕分享。請重新開始，並在系統提示中選擇允許。"
+    },
+    {
+      "key": "screenShare.error.androidUnavailable",
+      "value": "此裝置不允許應用程式分享螢幕。Quest 等頭戴裝置可能不提供此功能。"
+    },
+    {
+      "key": "screenShare.error.androidNoAnswer",
+      "value": "分享螢幕的系統提示沒有得到回應。請取下頭戴裝置或查看裝置螢幕，然後重新開始。"
+    },
+    {
+      "key": "screenShare.error.androidNoFrames",
+      "value": "已允許螢幕分享，但裝置沒有傳送畫面。此裝置可能不支援螢幕分享。"
+    },
+    {
+      "key": "screenShare.error.androidStopped",
+      "value": "螢幕分享已由系統停止，或已從通知中停止。"
+    },
+    {
+      "key": "screenShare.error.androidEncoder",
+      "value": "此裝置的視訊編碼器無法啟動。"
+    },
+    {
+      "key": "screenShare.error.androidAudioPermission",
+      "value": "Basis 需要麥克風權限才能擷取其他應用程式的聲音"
+    },
+    {
+      "key": "screenShare.error.androidAudio",
+      "value": "此裝置無法擷取其他應用程式的聲音"
+    },
+    {
+      "key": "screenShare.error.unsupportedWeb",
+      "value": "此瀏覽器無法分享螢幕。在網頁播放器中分享螢幕需要支援螢幕擷取與 WebCodecs 視訊編碼的桌面瀏覽器，例如較新版本的 Chrome、Edge 或 Firefox。如果瀏覽器能夠解碼，你仍可觀看他人的螢幕。"
+    },
+    {
+      "key": "screenShare.error.viewUnsupportedWeb",
+      "value": "此瀏覽器無法顯示螢幕分享：它沒有 WebCodecs 視訊解碼器。"
+    },
+    {
+      "key": "screenShare.error.webDenied",
+      "value": "未允許螢幕分享。請重新開始，並在瀏覽器提示中選擇要分享的內容。"
+    },
+    {
+      "key": "screenShare.error.webStopped",
+      "value": "已從瀏覽器停止分享。"
+    },
+    {
+      "key": "screenShare.error.webEncoder",
+      "value": "此瀏覽器的視訊編碼器無法啟動。"
+    },
+    {
+      "key": "screenShare.error.webNoAudio",
+      "value": "瀏覽器沒有分享任何聲音。請在瀏覽器提示中勾選分享音訊的選項（僅部分瀏覽器與來源提供）"
+    },
+    {
+      "key": "screenShare.error.webNoAudioEncoder",
+      "value": "此瀏覽器無法編碼分享的聲音"
+    },
+    {
+      "key": "screenShare.status.webClick",
+      "value": "點擊此頁面或按任意鍵，以選擇要分享的內容…"
+    },
+    {
+      "key": "screenShare.source.browser",
+      "value": "分頁、視窗或螢幕（在瀏覽器提示中選擇）"
     }
   ]
 }

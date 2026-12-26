@@ -361,6 +361,94 @@
     {
       "key": "screenShare.error.pluginMissing",
       "value": "إضافة الوسائط في هذا الإصدار لا تدعم مشاركة الشاشة. أعد بناء الإضافة لهذه المنصة."
+    },
+    {
+      "key": "screenShare.error.unsupportedLinux",
+      "value": "تتطلب مشاركة شاشتك على Linux وجود PipeWire وxdg-desktop-portal مع واجهة ScreenCast خلفية (xdg-desktop-portal-gnome أو -kde أو -wlr). لا يزال بإمكانك مشاهدة شاشات الآخرين."
+    },
+    {
+      "key": "screenShare.error.unsupportedMac",
+      "value": "تتطلب مشاركة شاشتك على macOS الإصدار macOS 12.3 أو أحدث وإذن تسجيل الشاشة. فعّل Basis من إعدادات النظام > الخصوصية والأمن > تسجيل الشاشة، ثم أعد تشغيل Basis. لا يزال بإمكانك مشاهدة شاشات الآخرين."
+    },
+    {
+      "key": "screenShare.error.macPermission",
+      "value": "لا يُسمح لـ Basis بتسجيل الشاشة. فعّل Basis من إعدادات النظام > الخصوصية والأمن > تسجيل الشاشة، ثم أعد تشغيل Basis."
+    },
+    {
+      "key": "screenShare.error.macAudioVersion",
+      "value": "تتطلب مشاركة صوت الكمبيوتر على macOS الإصدار macOS 13 أو أحدث"
+    },
+    {
+      "key": "screenShare.error.unsupportedAndroid",
+      "value": "لا يتيح هذا الجهاز للتطبيقات مشاركة الشاشة. لا يزال بإمكانك مشاهدة شاشات الآخرين."
+    },
+    {
+      "key": "screenShare.error.androidDenied",
+      "value": "لم يُسمح بمشاركة الشاشة. ابدأ من جديد واختر السماح بها في مطالبة النظام."
+    },
+    {
+      "key": "screenShare.error.androidUnavailable",
+      "value": "لا يتيح هذا الجهاز للتطبيقات مشاركة الشاشة. قد لا توفرها نظارات مثل Quest."
+    },
+    {
+      "key": "screenShare.error.androidNoAnswer",
+      "value": "لم تتم الإجابة عن مطالبة النظام بمشاركة شاشتك. اخلع النظارة أو تحقق من شاشة الجهاز، ثم ابدأ من جديد."
+    },
+    {
+      "key": "screenShare.error.androidNoFrames",
+      "value": "سُمح بمشاركة الشاشة لكن الجهاز لم يرسل أي صورة. قد لا يدعم هذا الجهاز مشاركة الشاشة."
+    },
+    {
+      "key": "screenShare.error.androidStopped",
+      "value": "توقفت مشاركة الشاشة من النظام أو من الإشعار."
+    },
+    {
+      "key": "screenShare.error.androidEncoder",
+      "value": "تعذّر بدء مرمّز الفيديو في هذا الجهاز."
+    },
+    {
+      "key": "screenShare.error.androidAudioPermission",
+      "value": "يحتاج Basis إلى إذن الميكروفون لالتقاط صوت التطبيقات الأخرى"
+    },
+    {
+      "key": "screenShare.error.androidAudio",
+      "value": "تعذّر على هذا الجهاز التقاط صوت التطبيقات الأخرى"
+    },
+    {
+      "key": "screenShare.error.unsupportedWeb",
+      "value": "لا يمكن لهذا المتصفح مشاركة شاشته. تتطلب مشاركة الشاشة في مشغل الويب متصفح سطح مكتب يدعم التقاط الشاشة وترميز الفيديو عبر WebCodecs، مثل إصدار حديث من Chrome أو Edge أو Firefox. لا يزال بإمكانك مشاهدة شاشات الآخرين إذا كان المتصفح قادرًا على فك ترميزها."
+    },
+    {
+      "key": "screenShare.error.viewUnsupportedWeb",
+      "value": "لا يمكن لهذا المتصفح عرض مشاركات الشاشة: لا يتضمن وحدة فك ترميز الفيديو في WebCodecs."
+    },
+    {
+      "key": "screenShare.error.webDenied",
+      "value": "لم يُسمح بمشاركة الشاشة. ابدأ من جديد واختر ما تريد مشاركته في مطالبة المتصفح."
+    },
+    {
+      "key": "screenShare.error.webStopped",
+      "value": "أُوقفت المشاركة من المتصفح."
+    },
+    {
+      "key": "screenShare.error.webEncoder",
+      "value": "تعذّر بدء مرمّز الفيديو في هذا المتصفح."
+    },
+    {
+      "key": "screenShare.error.webNoAudio",
+      "value": "لم يشارك المتصفح أي صوت. حدد خيار مشاركة الصوت في مطالبة المتصفح (لا يتوفر إلا في بعض المتصفحات والمصادر)"
+    },
+    {
+      "key": "screenShare.error.webNoAudioEncoder",
+      "value": "لا يمكن لهذا المتصفح ترميز الصوت المشترك"
+    },
+    {
+      "key": "screenShare.status.webClick",
+      "value": "انقر أو اضغط أي مفتاح في هذه الصفحة لاختيار ما تريد مشاركته…"
+    },
+    {
+      "key": "screenShare.source.browser",
+      "value": "علامة تبويب أو نافذة أو شاشة (تُختار في مطالبة المتصفح)"
     }
   ]
 }
