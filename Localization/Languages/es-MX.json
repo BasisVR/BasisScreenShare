@@ -361,6 +361,94 @@
     {
       "key": "screenShare.error.pluginMissing",
       "value": "El complemento de medios de esta compilación no puede compartir pantalla. Vuelve a compilar el complemento para esta plataforma."
+    },
+    {
+      "key": "screenShare.error.unsupportedLinux",
+      "value": "Para compartir tu pantalla en Linux necesitas PipeWire y xdg-desktop-portal con un backend ScreenCast (xdg-desktop-portal-gnome, -kde o -wlr). Aún puedes ver las pantallas de otros."
+    },
+    {
+      "key": "screenShare.error.unsupportedMac",
+      "value": "Para compartir tu pantalla en macOS necesitas macOS 12.3 o posterior y el permiso de grabación de pantalla. Activa Basis en Configuración del Sistema > Privacidad y seguridad > Grabación de pantalla y reinicia Basis. Aún puedes ver las pantallas de otros."
+    },
+    {
+      "key": "screenShare.error.macPermission",
+      "value": "Basis no tiene permiso para grabar la pantalla. Activa Basis en Configuración del Sistema > Privacidad y seguridad > Grabación de pantalla y reinicia Basis."
+    },
+    {
+      "key": "screenShare.error.macAudioVersion",
+      "value": "para compartir el audio de la computadora en macOS necesitas macOS 13 o posterior"
+    },
+    {
+      "key": "screenShare.error.unsupportedAndroid",
+      "value": "Este dispositivo no permite que las aplicaciones compartan la pantalla. Aún puedes ver las pantallas de otros."
+    },
+    {
+      "key": "screenShare.error.androidDenied",
+      "value": "No se permitió compartir la pantalla. Vuelve a empezar y elige permitirlo en el aviso del sistema."
+    },
+    {
+      "key": "screenShare.error.androidUnavailable",
+      "value": "Este dispositivo no permite que las aplicaciones compartan la pantalla. Es posible que visores como Quest no ofrezcan esta función."
+    },
+    {
+      "key": "screenShare.error.androidNoAnswer",
+      "value": "No se respondió al aviso del sistema para compartir la pantalla. Quítate el visor o mira la pantalla del dispositivo y vuelve a empezar."
+    },
+    {
+      "key": "screenShare.error.androidNoFrames",
+      "value": "Se permitió compartir la pantalla, pero el dispositivo no envió ninguna imagen. Es posible que este dispositivo no admita compartir pantalla."
+    },
+    {
+      "key": "screenShare.error.androidStopped",
+      "value": "El sistema detuvo la pantalla compartida, o se detuvo desde la notificación."
+    },
+    {
+      "key": "screenShare.error.androidEncoder",
+      "value": "No se pudo iniciar el codificador de video de este dispositivo."
+    },
+    {
+      "key": "screenShare.error.androidAudioPermission",
+      "value": "Basis necesita permiso de micrófono para capturar el sonido de otras aplicaciones"
+    },
+    {
+      "key": "screenShare.error.androidAudio",
+      "value": "este dispositivo no pudo capturar el sonido de otras aplicaciones"
+    },
+    {
+      "key": "screenShare.error.unsupportedWeb",
+      "value": "Este navegador no puede compartir su pantalla. Para compartir pantalla en la versión web necesitas un navegador de escritorio con captura de pantalla y codificación de video WebCodecs, como una versión reciente de Chrome, Edge o Firefox. Aún puedes ver las pantallas de otros si el navegador puede decodificarlas."
+    },
+    {
+      "key": "screenShare.error.viewUnsupportedWeb",
+      "value": "Este navegador no puede mostrar pantallas compartidas: no tiene decodificador de video WebCodecs."
+    },
+    {
+      "key": "screenShare.error.webDenied",
+      "value": "No se permitió compartir la pantalla. Vuelve a empezar y elige qué compartir en el aviso del navegador."
+    },
+    {
+      "key": "screenShare.error.webStopped",
+      "value": "Se dejó de compartir desde el navegador."
+    },
+    {
+      "key": "screenShare.error.webEncoder",
+      "value": "No se pudo iniciar el codificador de video de este navegador."
+    },
+    {
+      "key": "screenShare.error.webNoAudio",
+      "value": "el navegador no compartió ningún sonido. Marca la opción de compartir audio en el aviso del navegador (solo la ofrecen algunos navegadores y fuentes)"
+    },
+    {
+      "key": "screenShare.error.webNoAudioEncoder",
+      "value": "este navegador no puede codificar el sonido compartido"
+    },
+    {
+      "key": "screenShare.status.webClick",
+      "value": "Haz clic o presiona una tecla en esta página para elegir qué compartir…"
+    },
+    {
+      "key": "screenShare.source.browser",
+      "value": "Pestaña, ventana o pantalla (se elige en el aviso del navegador)"
     }
   ]
 }

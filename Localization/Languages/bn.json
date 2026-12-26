@@ -361,6 +361,94 @@
     {
       "key": "screenShare.error.pluginMissing",
       "value": "এই বিল্ডের মিডিয়া প্লাগইন স্ক্রিন শেয়ার করতে পারে না। এই প্ল্যাটফর্মের জন্য প্লাগইনটি আবার বিল্ড করুন।"
+    },
+    {
+      "key": "screenShare.error.unsupportedLinux",
+      "value": "Linux-এ স্ক্রিন শেয়ার করতে PipeWire এবং একটি ScreenCast ব্যাকএন্ডসহ (xdg-desktop-portal-gnome, -kde বা -wlr) xdg-desktop-portal প্রয়োজন। আপনি তবুও অন্যদের স্ক্রিন দেখতে পারবেন।"
+    },
+    {
+      "key": "screenShare.error.unsupportedMac",
+      "value": "macOS-এ স্ক্রিন শেয়ার করতে macOS 12.3 বা তার পরের সংস্করণ এবং Screen Recording অনুমতি প্রয়োজন। System Settings > Privacy & Security > Screen Recording-এ Basis চালু করুন, তারপর Basis রিস্টার্ট করুন। আপনি তবুও অন্যদের স্ক্রিন দেখতে পারবেন।"
+    },
+    {
+      "key": "screenShare.error.macPermission",
+      "value": "Basis-এর স্ক্রিন রেকর্ড করার অনুমতি নেই। System Settings > Privacy & Security > Screen Recording-এ Basis চালু করুন, তারপর Basis রিস্টার্ট করুন।"
+    },
+    {
+      "key": "screenShare.error.macAudioVersion",
+      "value": "macOS-এ কম্পিউটারের অডিও শেয়ার করতে macOS 13 বা তার পরের সংস্করণ প্রয়োজন"
+    },
+    {
+      "key": "screenShare.error.unsupportedAndroid",
+      "value": "এই ডিভাইস অ্যাপকে স্ক্রিন শেয়ার করতে দেয় না। আপনি তবুও অন্যদের স্ক্রিন দেখতে পারবেন।"
+    },
+    {
+      "key": "screenShare.error.androidDenied",
+      "value": "স্ক্রিন শেয়ারের অনুমতি দেওয়া হয়নি। আবার শুরু করুন এবং সিস্টেমের প্রম্পটে অনুমতি দিন।"
+    },
+    {
+      "key": "screenShare.error.androidUnavailable",
+      "value": "এই ডিভাইস অ্যাপকে স্ক্রিন শেয়ার করতে দেয় না। Quest-এর মতো হেডসেটে এই সুবিধা নাও থাকতে পারে।"
+    },
+    {
+      "key": "screenShare.error.androidNoAnswer",
+      "value": "স্ক্রিন শেয়ারের জন্য সিস্টেমের প্রম্পটের উত্তর দেওয়া হয়নি। হেডসেট খুলুন বা ডিভাইসের স্ক্রিন দেখুন, তারপর আবার শুরু করুন।"
+    },
+    {
+      "key": "screenShare.error.androidNoFrames",
+      "value": "স্ক্রিন শেয়ারের অনুমতি দেওয়া হয়েছিল, কিন্তু ডিভাইসটি কোনো ছবি পাঠায়নি। এই ডিভাইস হয়তো স্ক্রিন শেয়ার সমর্থন করে না।"
+    },
+    {
+      "key": "screenShare.error.androidStopped",
+      "value": "সিস্টেম থেকে বা নোটিফিকেশন থেকে স্ক্রিন শেয়ার বন্ধ করা হয়েছে।"
+    },
+    {
+      "key": "screenShare.error.androidEncoder",
+      "value": "এই ডিভাইসের ভিডিও এনকোডার চালু করা যায়নি।"
+    },
+    {
+      "key": "screenShare.error.androidAudioPermission",
+      "value": "অন্য অ্যাপের শব্দ ক্যাপচার করতে Basis-এর মাইক্রোফোনের অনুমতি প্রয়োজন"
+    },
+    {
+      "key": "screenShare.error.androidAudio",
+      "value": "এই ডিভাইস অন্য অ্যাপের শব্দ ক্যাপচার করতে পারেনি"
+    },
+    {
+      "key": "screenShare.error.unsupportedWeb",
+      "value": "এই ব্রাউজার স্ক্রিন শেয়ার করতে পারে না। ওয়েব প্লেয়ারে স্ক্রিন শেয়ার করতে এমন ডেস্কটপ ব্রাউজার প্রয়োজন যাতে স্ক্রিন ক্যাপচার ও WebCodecs ভিডিও এনকোডিং আছে, যেমন সাম্প্রতিক Chrome, Edge বা Firefox। ব্রাউজার ডিকোড করতে পারলে আপনি তবুও অন্যদের স্ক্রিন দেখতে পারবেন।"
+    },
+    {
+      "key": "screenShare.error.viewUnsupportedWeb",
+      "value": "এই ব্রাউজার শেয়ার করা স্ক্রিন দেখাতে পারে না: এতে WebCodecs ভিডিও ডিকোডার নেই।"
+    },
+    {
+      "key": "screenShare.error.webDenied",
+      "value": "স্ক্রিন শেয়ারের অনুমতি দেওয়া হয়নি। আবার শুরু করুন এবং ব্রাউজারের প্রম্পটে কী শেয়ার করবেন তা বেছে নিন।"
+    },
+    {
+      "key": "screenShare.error.webStopped",
+      "value": "ব্রাউজার থেকে শেয়ার বন্ধ করা হয়েছে।"
+    },
+    {
+      "key": "screenShare.error.webEncoder",
+      "value": "এই ব্রাউজারের ভিডিও এনকোডার চালু করা যায়নি।"
+    },
+    {
+      "key": "screenShare.error.webNoAudio",
+      "value": "ব্রাউজার কোনো শব্দ শেয়ার করেনি। ব্রাউজারের প্রম্পটে অডিও শেয়ার করার অপশনে টিক দিন (শুধু কিছু ব্রাউজার ও উৎসে এটি থাকে)"
+    },
+    {
+      "key": "screenShare.error.webNoAudioEncoder",
+      "value": "এই ব্রাউজার শেয়ার করা শব্দ এনকোড করতে পারে না"
+    },
+    {
+      "key": "screenShare.status.webClick",
+      "value": "কী শেয়ার করবেন তা বেছে নিতে এই পৃষ্ঠায় ক্লিক করুন বা কোনো কী চাপুন…"
+    },
+    {
+      "key": "screenShare.source.browser",
+      "value": "ট্যাব, উইন্ডো বা স্ক্রিন (ব্রাউজারের প্রম্পটে বেছে নেওয়া হয়)"
     }
   ]
 }

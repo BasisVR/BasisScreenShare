@@ -361,6 +361,94 @@
     {
       "key": "screenShare.error.pluginMissing",
       "value": "このビルドのメディアプラグインは画面共有に対応していません。このプラットフォーム向けにプラグインを再ビルドしてください。"
+    },
+    {
+      "key": "screenShare.error.unsupportedLinux",
+      "value": "Linux で画面を共有するには、PipeWire と、ScreenCast バックエンド（xdg-desktop-portal-gnome、-kde、-wlr のいずれか）を備えた xdg-desktop-portal が必要です。他の人の画面は引き続き見られます。"
+    },
+    {
+      "key": "screenShare.error.unsupportedMac",
+      "value": "macOS で画面を共有するには、macOS 12.3 以降と画面収録の権限が必要です。「システム設定 > プライバシーとセキュリティ > 画面収録」で Basis をオンにしてから、Basis を再起動してください。他の人の画面は引き続き見られます。"
+    },
+    {
+      "key": "screenShare.error.macPermission",
+      "value": "Basis に画面の収録が許可されていません。「システム設定 > プライバシーとセキュリティ > 画面収録」で Basis をオンにしてから、Basis を再起動してください。"
+    },
+    {
+      "key": "screenShare.error.macAudioVersion",
+      "value": "macOS でコンピューターの音声を共有するには macOS 13 以降が必要です"
+    },
+    {
+      "key": "screenShare.error.unsupportedAndroid",
+      "value": "このデバイスでは、アプリによる画面共有ができません。他の人の画面は引き続き見られます。"
+    },
+    {
+      "key": "screenShare.error.androidDenied",
+      "value": "画面共有が許可されませんでした。もう一度開始し、システムの確認画面で許可を選んでください。"
+    },
+    {
+      "key": "screenShare.error.androidUnavailable",
+      "value": "このデバイスでは、アプリによる画面共有ができません。Quest などのヘッドセットでは利用できない場合があります。"
+    },
+    {
+      "key": "screenShare.error.androidNoAnswer",
+      "value": "画面共有を確認するシステム画面に応答がありませんでした。ヘッドセットを外すかデバイスの画面を確認してから、もう一度開始してください。"
+    },
+    {
+      "key": "screenShare.error.androidNoFrames",
+      "value": "画面共有は許可されましたが、デバイスから映像が送られてきませんでした。このデバイスは画面共有に対応していない可能性があります。"
+    },
+    {
+      "key": "screenShare.error.androidStopped",
+      "value": "画面共有は、システムまたは通知から停止されました。"
+    },
+    {
+      "key": "screenShare.error.androidEncoder",
+      "value": "このデバイスの動画エンコーダーを起動できませんでした。"
+    },
+    {
+      "key": "screenShare.error.androidAudioPermission",
+      "value": "他のアプリの音声をキャプチャするには、Basis にマイクの権限が必要です"
+    },
+    {
+      "key": "screenShare.error.androidAudio",
+      "value": "このデバイスでは他のアプリの音声をキャプチャできませんでした"
+    },
+    {
+      "key": "screenShare.error.unsupportedWeb",
+      "value": "このブラウザーでは画面を共有できません。Web プレイヤーでの画面共有には、画面キャプチャと WebCodecs の動画エンコードに対応したデスクトップブラウザー（最近の Chrome、Edge、Firefox など）が必要です。ブラウザーがデコードできれば、他の人の画面は引き続き見られます。"
+    },
+    {
+      "key": "screenShare.error.viewUnsupportedWeb",
+      "value": "このブラウザーには WebCodecs の動画デコーダーがないため、画面共有を表示できません。"
+    },
+    {
+      "key": "screenShare.error.webDenied",
+      "value": "画面共有が許可されませんでした。もう一度開始し、ブラウザーの確認画面で共有するものを選んでください。"
+    },
+    {
+      "key": "screenShare.error.webStopped",
+      "value": "ブラウザーから共有が停止されました。"
+    },
+    {
+      "key": "screenShare.error.webEncoder",
+      "value": "このブラウザーの動画エンコーダーを起動できませんでした。"
+    },
+    {
+      "key": "screenShare.error.webNoAudio",
+      "value": "ブラウザーから音声が共有されませんでした。ブラウザーの確認画面で音声を共有するオプションにチェックを入れてください（一部のブラウザーとソースでのみ利用できます）"
+    },
+    {
+      "key": "screenShare.error.webNoAudioEncoder",
+      "value": "このブラウザーでは共有する音声をエンコードできません"
+    },
+    {
+      "key": "screenShare.status.webClick",
+      "value": "このページをクリックするかキーを押して、共有するものを選んでください…"
+    },
+    {
+      "key": "screenShare.source.browser",
+      "value": "タブ、ウィンドウ、または画面（ブラウザーの確認画面で選択）"
     }
   ]
 }
