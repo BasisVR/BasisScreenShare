@@ -11,18 +11,6 @@
       "value": "مشاركة الشاشة"
     },
     {
-      "key": "screenShare.yourShare",
-      "value": "شاشتك"
-    },
-    {
-      "key": "screenShare.source",
-      "value": "المشاركة"
-    },
-    {
-      "key": "screenShare.source.tooltip",
-      "value": "الشاشة أو النافذة التي سيراها كل من بالقرب من الشاشة."
-    },
-    {
       "key": "screenShare.source.display",
       "value": "{0} ({1}×{2})"
     },
@@ -175,14 +163,6 @@
       "value": "المشاهدة"
     },
     {
-      "key": "screenShare.viewing.none",
-      "value": "لا أحد غيرك يشارك شاشته."
-    },
-    {
-      "key": "screenShare.viewing.count",
-      "value": "شاشات يشاركها آخرون: {0}"
-    },
-    {
       "key": "screenShare.receive",
       "value": "إظهار شاشات الآخرين"
     },
@@ -203,36 +183,12 @@
       "value": "مستوى صوت مشاركة الشاشة"
     },
     {
-      "key": "screenShare.status.none",
-      "value": "أنشئ مشاركة الشاشة من مكتبتك لمشاركة شاشتك."
-    },
-    {
-      "key": "screenShare.status.idle",
-      "value": "لا توجد مشاركة. اختر ما تريد مشاركته واضغط بدء المشاركة."
-    },
-    {
-      "key": "screenShare.status.offline",
-      "value": "لا توجد مشاركة. انضم إلى خادم لمشاركة شاشتك."
-    },
-    {
-      "key": "screenShare.status.unsupportedServer",
-      "value": "لا توجد مشاركة. هذا الخادم لا يدعم مشاركة الشاشة."
-    },
-    {
       "key": "screenShare.status.starting",
       "value": "جارٍ البدء…"
     },
     {
       "key": "screenShare.status.waiting",
       "value": "جارٍ مشاركة {0}. في انتظار الخادم…"
-    },
-    {
-      "key": "screenShare.status.live",
-      "value": "جارٍ مشاركة {0}، يشاهد {1}"
-    },
-    {
-      "key": "screenShare.status.error",
-      "value": "توقفت: {0}"
     },
     {
       "key": "screenShare.status.noAudio",
@@ -287,10 +243,6 @@
       "value": "{0}×{1} · {2} إطار/ث"
     },
     {
-      "key": "screenShare.showHidden",
-      "value": "إظهار الشاشات المخفية"
-    },
-    {
       "key": "screenShare.showOn",
       "value": "العرض على"
     },
@@ -305,10 +257,6 @@
     {
       "key": "screenShare.showOn.failed",
       "value": "تعذر عرض مشاركتك هناك: ليس لديك تحكم في هذا المشغل."
-    },
-    {
-      "key": "screenShare.viewing.hidden",
-      "value": "أخفيتها: {0}"
     },
     {
       "key": "settings.admin.title.lockScreenShare",
@@ -333,18 +281,6 @@
     {
       "key": "screenShare.audioSource",
       "value": "مصدر الصوت"
-    },
-    {
-      "key": "screenShare.audioSource.tooltip",
-      "value": "تلقائي يشارك صوت التطبيق فقط عند مشاركة نافذة، وكل الصوت عدا Basis عند مشاركة شاشة."
-    },
-    {
-      "key": "screenShare.audioSource.auto",
-      "value": "تلقائي"
-    },
-    {
-      "key": "screenShare.audioSource.application",
-      "value": "هذا التطبيق فقط"
     },
     {
       "key": "screenShare.audioSource.system",
@@ -449,6 +385,118 @@
     {
       "key": "screenShare.source.browser",
       "value": "علامة تبويب أو نافذة أو شاشة (تُختار في مطالبة المتصفح)"
+    },
+    {
+      "key": "screenShare.live",
+      "value": "مباشر، {0} يشاهدون"
+    },
+    {
+      "key": "screenShare.stopped",
+      "value": "توقفت"
+    },
+    {
+      "key": "screenShare.hint.pick",
+      "value": "اختر ما تريد مشاركته ثم ابدأ."
+    },
+    {
+      "key": "screenShare.remove",
+      "value": "إزالة الشاشة"
+    },
+    {
+      "key": "screenShare.remove.tooltip",
+      "value": "يزيل شاشتك من العالم. إيقاف المشاركة يتركها في مكانها."
+    },
+    {
+      "key": "screenShare.noScreen",
+      "value": "ليس لديك شاشة هنا"
+    },
+    {
+      "key": "screenShare.noScreen.hint",
+      "value": "ضع واحدة لمشاركة شاشتك."
+    },
+    {
+      "key": "screenShare.place",
+      "value": "وضع شاشة"
+    },
+    {
+      "key": "screenShare.what",
+      "value": "ما تتم مشاركته"
+    },
+    {
+      "key": "screenShare.showAll",
+      "value": "عرض الكل"
+    },
+    {
+      "key": "screenShare.more",
+      "value": "{0} أخرى"
+    },
+    {
+      "key": "screenShare.tile.portal",
+      "value": "شاشة أو نافذة"
+    },
+    {
+      "key": "screenShare.sound",
+      "value": "الصوت"
+    },
+    {
+      "key": "screenShare.sound.program",
+      "value": "هذا البرنامج فقط"
+    },
+    {
+      "key": "screenShare.sound.tooltip.linux",
+      "value": "لا يستطيع Linux إلا مشاركة صوت الكمبيوتر كله، بما في ذلك صوت Basis نفسه: من يقف قرب شاشتك يسمع أيضًا ما تسمعه أنت."
+    },
+    {
+      "key": "screenShare.pictureQuality",
+      "value": "جودة الصورة"
+    },
+    {
+      "key": "screenShare.bandwidth",
+      "value": "عرض النطاق"
+    },
+    {
+      "key": "screenShare.others",
+      "value": "شاشات الآخرين"
+    },
+    {
+      "key": "screenShare.others.none",
+      "value": "لا أحد يشارك"
+    },
+    {
+      "key": "screenShare.others.one",
+      "value": "1 يشارك"
+    },
+    {
+      "key": "screenShare.others.count",
+      "value": "{0} يشاركون"
+    },
+    {
+      "key": "screenShare.others.hidden",
+      "value": "أخفيتها أنت"
+    },
+    {
+      "key": "screenShare.others.show",
+      "value": "إظهار"
+    },
+    {
+      "key": "screenShare.others.volume",
+      "value": "مستوى الصوت"
+    },
+    {
+      "key": "screenShare.notSharing",
+      "value": "لا توجد مشاركة"
+    },
+    {
+      "key": "screenShare.hint.offline",
+      "value": "انضم إلى خادم لمشاركة شاشتك."
+    },
+    {
+      "key": "screenShare.hint.unsupportedServer",
+      "value": "هذا الخادم لا يدعم مشاركة الشاشة."
+    },
+    {
+      "key": "screenShare.others.distance",
+      "value": "مسافة العرض"
     }
   ]
 }

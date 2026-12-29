@@ -11,18 +11,6 @@
       "value": "Scherm delen"
     },
     {
-      "key": "screenShare.yourShare",
-      "value": "Jouw scherm"
-    },
-    {
-      "key": "screenShare.source",
-      "value": "Delen"
-    },
-    {
-      "key": "screenShare.source.tooltip",
-      "value": "Het beeldscherm of venster dat iedereen bij het scherm ziet."
-    },
-    {
       "key": "screenShare.source.display",
       "value": "{0} ({1}×{2})"
     },
@@ -175,14 +163,6 @@
       "value": "Kijken"
     },
     {
-      "key": "screenShare.viewing.none",
-      "value": "Niemand anders deelt een scherm."
-    },
-    {
-      "key": "screenShare.viewing.count",
-      "value": "Schermen gedeeld door anderen: {0}"
-    },
-    {
       "key": "screenShare.receive",
       "value": "Schermen van anderen tonen"
     },
@@ -203,36 +183,12 @@
       "value": "Volume schermdeling"
     },
     {
-      "key": "screenShare.status.none",
-      "value": "Spawn Scherm delen vanuit je Bibliotheek om je scherm te delen."
-    },
-    {
-      "key": "screenShare.status.idle",
-      "value": "Niet aan het delen. Kies wat je wilt delen en druk op Delen starten."
-    },
-    {
-      "key": "screenShare.status.offline",
-      "value": "Niet aan het delen. Ga naar een server om je scherm te delen."
-    },
-    {
-      "key": "screenShare.status.unsupportedServer",
-      "value": "Niet aan het delen. Deze server ondersteunt geen scherm delen."
-    },
-    {
       "key": "screenShare.status.starting",
       "value": "Starten…"
     },
     {
       "key": "screenShare.status.waiting",
       "value": "{0} wordt gedeeld. Wachten op de server…"
-    },
-    {
-      "key": "screenShare.status.live",
-      "value": "{0} wordt gedeeld, {1} kijkers"
-    },
-    {
-      "key": "screenShare.status.error",
-      "value": "Gestopt: {0}"
     },
     {
       "key": "screenShare.status.noAudio",
@@ -287,10 +243,6 @@
       "value": "{0}×{1} · {2} fps"
     },
     {
-      "key": "screenShare.showHidden",
-      "value": "Verborgen schermen tonen"
-    },
-    {
       "key": "screenShare.showOn",
       "value": "Tonen op"
     },
@@ -305,10 +257,6 @@
     {
       "key": "screenShare.showOn.failed",
       "value": "Je gedeelde scherm kon daar niet worden getoond: je hebt geen controle over die speler."
-    },
-    {
-      "key": "screenShare.viewing.hidden",
-      "value": "Door jou verborgen: {0}"
     },
     {
       "key": "settings.admin.title.lockScreenShare",
@@ -333,18 +281,6 @@
     {
       "key": "screenShare.audioSource",
       "value": "Audiobron"
-    },
-    {
-      "key": "screenShare.audioSource.tooltip",
-      "value": "Automatisch deelt alleen het geluid van de app als je een venster deelt, en alles behalve Basis als je een scherm deelt."
-    },
-    {
-      "key": "screenShare.audioSource.auto",
-      "value": "Automatisch"
-    },
-    {
-      "key": "screenShare.audioSource.application",
-      "value": "Alleen deze app"
     },
     {
       "key": "screenShare.audioSource.system",
@@ -449,6 +385,118 @@
     {
       "key": "screenShare.source.browser",
       "value": "Tabblad, venster of scherm (te kiezen in de browsermelding)"
+    },
+    {
+      "key": "screenShare.live",
+      "value": "Live, {0} kijken mee"
+    },
+    {
+      "key": "screenShare.stopped",
+      "value": "Gestopt"
+    },
+    {
+      "key": "screenShare.hint.pick",
+      "value": "Kies wat je wilt delen en start."
+    },
+    {
+      "key": "screenShare.remove",
+      "value": "Scherm verwijderen"
+    },
+    {
+      "key": "screenShare.remove.tooltip",
+      "value": "Haalt je scherm uit de wereld. Delen stoppen laat het staan."
+    },
+    {
+      "key": "screenShare.noScreen",
+      "value": "Je hebt hier geen scherm"
+    },
+    {
+      "key": "screenShare.noScreen.hint",
+      "value": "Plaats er een om je eigen scherm te delen."
+    },
+    {
+      "key": "screenShare.place",
+      "value": "Scherm plaatsen"
+    },
+    {
+      "key": "screenShare.what",
+      "value": "Wat je deelt"
+    },
+    {
+      "key": "screenShare.showAll",
+      "value": "Alles tonen"
+    },
+    {
+      "key": "screenShare.more",
+      "value": "Nog {0}"
+    },
+    {
+      "key": "screenShare.tile.portal",
+      "value": "Scherm of venster"
+    },
+    {
+      "key": "screenShare.sound",
+      "value": "Geluid"
+    },
+    {
+      "key": "screenShare.sound.program",
+      "value": "Alleen dit programma"
+    },
+    {
+      "key": "screenShare.sound.tooltip.linux",
+      "value": "Linux kan alleen al het geluid van de computer delen, ook dat van Basis zelf: mensen bij je scherm horen ook wat jij hoort."
+    },
+    {
+      "key": "screenShare.pictureQuality",
+      "value": "Beeldkwaliteit"
+    },
+    {
+      "key": "screenShare.bandwidth",
+      "value": "Bandbreedte"
+    },
+    {
+      "key": "screenShare.others",
+      "value": "Schermen van anderen"
+    },
+    {
+      "key": "screenShare.others.none",
+      "value": "Niemand deelt"
+    },
+    {
+      "key": "screenShare.others.one",
+      "value": "1 deelt"
+    },
+    {
+      "key": "screenShare.others.count",
+      "value": "{0} delen"
+    },
+    {
+      "key": "screenShare.others.hidden",
+      "value": "Door jou verborgen"
+    },
+    {
+      "key": "screenShare.others.show",
+      "value": "Tonen"
+    },
+    {
+      "key": "screenShare.others.volume",
+      "value": "Volume"
+    },
+    {
+      "key": "screenShare.notSharing",
+      "value": "Niet aan het delen"
+    },
+    {
+      "key": "screenShare.hint.offline",
+      "value": "Ga naar een server om je scherm te delen."
+    },
+    {
+      "key": "screenShare.hint.unsupportedServer",
+      "value": "Deze server ondersteunt geen scherm delen."
+    },
+    {
+      "key": "screenShare.others.distance",
+      "value": "Kijkafstand"
     }
   ]
 }

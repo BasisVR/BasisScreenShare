@@ -11,18 +11,6 @@
       "value": "屏幕共享"
     },
     {
-      "key": "screenShare.yourShare",
-      "value": "你的屏幕"
-    },
-    {
-      "key": "screenShare.source",
-      "value": "共享内容"
-    },
-    {
-      "key": "screenShare.source.tooltip",
-      "value": "屏幕附近的所有人都能看到的显示器或窗口。"
-    },
-    {
       "key": "screenShare.source.display",
       "value": "{0} ({1}×{2})"
     },
@@ -175,14 +163,6 @@
       "value": "观看"
     },
     {
-      "key": "screenShare.viewing.none",
-      "value": "没有其他人在共享屏幕。"
-    },
-    {
-      "key": "screenShare.viewing.count",
-      "value": "他人共享的屏幕：{0}"
-    },
-    {
       "key": "screenShare.receive",
       "value": "显示他人的屏幕"
     },
@@ -203,36 +183,12 @@
       "value": "屏幕共享音量"
     },
     {
-      "key": "screenShare.status.none",
-      "value": "从你的资源库生成屏幕共享，即可共享你的屏幕。"
-    },
-    {
-      "key": "screenShare.status.idle",
-      "value": "未在共享。选择要共享的内容，然后按“开始共享”。"
-    },
-    {
-      "key": "screenShare.status.offline",
-      "value": "未在共享。加入服务器即可共享你的屏幕。"
-    },
-    {
-      "key": "screenShare.status.unsupportedServer",
-      "value": "未在共享。此服务器不支持屏幕共享。"
-    },
-    {
       "key": "screenShare.status.starting",
       "value": "正在启动…"
     },
     {
       "key": "screenShare.status.waiting",
       "value": "正在共享 {0}。等待服务器…"
-    },
-    {
-      "key": "screenShare.status.live",
-      "value": "正在共享 {0}，{1} 人观看"
-    },
-    {
-      "key": "screenShare.status.error",
-      "value": "已停止：{0}"
     },
     {
       "key": "screenShare.status.noAudio",
@@ -287,10 +243,6 @@
       "value": "{0}×{1} · {2} fps"
     },
     {
-      "key": "screenShare.showHidden",
-      "value": "显示已隐藏的屏幕"
-    },
-    {
       "key": "screenShare.showOn",
       "value": "显示在"
     },
@@ -305,10 +257,6 @@
     {
       "key": "screenShare.showOn.failed",
       "value": "无法在那里显示你的共享：你没有该播放器的控制权。"
-    },
-    {
-      "key": "screenShare.viewing.hidden",
-      "value": "你已隐藏：{0}"
     },
     {
       "key": "settings.admin.title.lockScreenShare",
@@ -333,18 +281,6 @@
     {
       "key": "screenShare.audioSource",
       "value": "音频来源"
-    },
-    {
-      "key": "screenShare.audioSource.tooltip",
-      "value": "自动：共享窗口时只共享该应用的声音，共享显示器时共享除 Basis 外的所有声音。"
-    },
-    {
-      "key": "screenShare.audioSource.auto",
-      "value": "自动"
-    },
-    {
-      "key": "screenShare.audioSource.application",
-      "value": "仅此应用"
     },
     {
       "key": "screenShare.audioSource.system",
@@ -449,6 +385,118 @@
     {
       "key": "screenShare.source.browser",
       "value": "标签页、窗口或屏幕（在浏览器提示中选择）"
+    },
+    {
+      "key": "screenShare.live",
+      "value": "直播中，{0} 人正在观看"
+    },
+    {
+      "key": "screenShare.stopped",
+      "value": "已停止"
+    },
+    {
+      "key": "screenShare.hint.pick",
+      "value": "选择要共享的内容，然后开始。"
+    },
+    {
+      "key": "screenShare.remove",
+      "value": "移除屏幕"
+    },
+    {
+      "key": "screenShare.remove.tooltip",
+      "value": "将你的屏幕从世界中移除。“停止共享”会保留屏幕。"
+    },
+    {
+      "key": "screenShare.noScreen",
+      "value": "你在这里没有屏幕"
+    },
+    {
+      "key": "screenShare.noScreen.hint",
+      "value": "放置一个即可共享你自己的屏幕。"
+    },
+    {
+      "key": "screenShare.place",
+      "value": "放置屏幕"
+    },
+    {
+      "key": "screenShare.what",
+      "value": "共享什么"
+    },
+    {
+      "key": "screenShare.showAll",
+      "value": "全部显示"
+    },
+    {
+      "key": "screenShare.more",
+      "value": "还有 {0} 个"
+    },
+    {
+      "key": "screenShare.tile.portal",
+      "value": "屏幕或窗口"
+    },
+    {
+      "key": "screenShare.sound",
+      "value": "声音"
+    },
+    {
+      "key": "screenShare.sound.program",
+      "value": "仅此程序"
+    },
+    {
+      "key": "screenShare.sound.tooltip.linux",
+      "value": "Linux 只能共享整台电脑的声音，其中也包括 Basis 本身：你屏幕附近的人也会听到你听到的声音。"
+    },
+    {
+      "key": "screenShare.pictureQuality",
+      "value": "画面质量"
+    },
+    {
+      "key": "screenShare.bandwidth",
+      "value": "带宽"
+    },
+    {
+      "key": "screenShare.others",
+      "value": "其他人的屏幕"
+    },
+    {
+      "key": "screenShare.others.none",
+      "value": "没有人在共享"
+    },
+    {
+      "key": "screenShare.others.one",
+      "value": "1 人正在共享"
+    },
+    {
+      "key": "screenShare.others.count",
+      "value": "{0} 人正在共享"
+    },
+    {
+      "key": "screenShare.others.hidden",
+      "value": "你已隐藏"
+    },
+    {
+      "key": "screenShare.others.show",
+      "value": "显示"
+    },
+    {
+      "key": "screenShare.others.volume",
+      "value": "音量"
+    },
+    {
+      "key": "screenShare.notSharing",
+      "value": "未在共享"
+    },
+    {
+      "key": "screenShare.hint.offline",
+      "value": "加入服务器即可共享你的屏幕。"
+    },
+    {
+      "key": "screenShare.hint.unsupportedServer",
+      "value": "此服务器不支持屏幕共享。"
+    },
+    {
+      "key": "screenShare.others.distance",
+      "value": "观看距离"
     }
   ]
 }

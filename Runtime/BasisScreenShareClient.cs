@@ -583,21 +583,29 @@ public static partial class BasisScreenShareClient
         RaiseChanged();
     }
 
-    public static void ShowHidden()
+    public static void Show(Remote remote)
     {
-        List<Remote> shown = new List<Remote>();
+        if (remote == null || remote.Ended || !remote.Hidden)
+        {
+            return;
+        }
+        remote.Hidden = false;
+        remote.NeedKeyframe = true;
+        Spawn(remote);
+        RaiseChanged();
+    }
+
+    public static void CopyRemotes(List<Remote> into)
+    {
+        into.Clear();
         lock (RemotesLock)
         {
             foreach (Remote remote in Remotes.Values)
             {
-                if (!remote.Hidden) continue;
-                remote.Hidden = false;
-                remote.NeedKeyframe = true;
-                shown.Add(remote);
+                into.Add(remote);
             }
         }
-        foreach (Remote remote in shown) Spawn(remote);
-        if (shown.Count > 0) RaiseChanged();
+        into.Sort((a, b) => a.Sharer.CompareTo(b.Sharer));
     }
 
     static void Spawn(Remote remote)

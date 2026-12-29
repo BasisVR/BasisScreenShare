@@ -1,7 +1,7 @@
 {
   "name": "com.basis.screenshare",
   "displayName": "Basis Screen Share",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "description": "Share a display or window, with its sound, or a webcam onto a screen in the world. Frames are captured and hardware H.264 encoded by the Basis media engine, relayed through the game server only to players looking at the screen, and decoded by the same engine on every viewer.",
   "author": {
     "name": "BasisVR",
@@ -11,6 +11,9 @@
   "dependencies": {
     "com.unity.addressables": "5.0.0",
     "com.unity.ugui": "2.7.0"
+  },
+  "basis": {
+    "from": "2026-12-29"
   },
   "vpmDependencies": {
     "com.basis.framework": "0.0.1",

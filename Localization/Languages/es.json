@@ -11,18 +11,6 @@
       "value": "Compartir pantalla"
     },
     {
-      "key": "screenShare.yourShare",
-      "value": "Tu pantalla"
-    },
-    {
-      "key": "screenShare.source",
-      "value": "Compartir"
-    },
-    {
-      "key": "screenShare.source.tooltip",
-      "value": "El monitor o la ventana que verán todos los que estén cerca de la pantalla."
-    },
-    {
       "key": "screenShare.source.display",
       "value": "{0} ({1}×{2})"
     },
@@ -175,14 +163,6 @@
       "value": "Viendo"
     },
     {
-      "key": "screenShare.viewing.none",
-      "value": "Nadie más está compartiendo pantalla."
-    },
-    {
-      "key": "screenShare.viewing.count",
-      "value": "Pantallas compartidas por otros: {0}"
-    },
-    {
       "key": "screenShare.receive",
       "value": "Mostrar pantallas de otros"
     },
@@ -203,36 +183,12 @@
       "value": "Volumen de pantalla compartida"
     },
     {
-      "key": "screenShare.status.none",
-      "value": "Genera Compartir pantalla desde tu Biblioteca para compartir tu pantalla."
-    },
-    {
-      "key": "screenShare.status.idle",
-      "value": "Sin compartir. Elige qué compartir y pulsa Empezar a compartir."
-    },
-    {
-      "key": "screenShare.status.offline",
-      "value": "Sin compartir. Únete a un servidor para compartir tu pantalla."
-    },
-    {
-      "key": "screenShare.status.unsupportedServer",
-      "value": "Sin compartir. Este servidor no admite compartir pantalla."
-    },
-    {
       "key": "screenShare.status.starting",
       "value": "Iniciando…"
     },
     {
       "key": "screenShare.status.waiting",
       "value": "Compartiendo {0}. Esperando al servidor…"
-    },
-    {
-      "key": "screenShare.status.live",
-      "value": "Compartiendo {0} con {1} espectadores"
-    },
-    {
-      "key": "screenShare.status.error",
-      "value": "Detenido: {0}"
     },
     {
       "key": "screenShare.status.noAudio",
@@ -287,10 +243,6 @@
       "value": "{0}×{1} · {2} fps"
     },
     {
-      "key": "screenShare.showHidden",
-      "value": "Mostrar pantallas ocultas"
-    },
-    {
       "key": "screenShare.showOn",
       "value": "Mostrar en"
     },
@@ -305,10 +257,6 @@
     {
       "key": "screenShare.showOn.failed",
       "value": "No se pudo mostrar tu pantalla compartida ahí: no tienes el control de ese reproductor."
-    },
-    {
-      "key": "screenShare.viewing.hidden",
-      "value": "Ocultas por ti: {0}"
     },
     {
       "key": "settings.admin.title.lockScreenShare",
@@ -333,18 +281,6 @@
     {
       "key": "screenShare.audioSource",
       "value": "Fuente de audio"
-    },
-    {
-      "key": "screenShare.audioSource.tooltip",
-      "value": "Automático comparte solo el audio de la aplicación al compartir una ventana, y todo menos Basis al compartir una pantalla."
-    },
-    {
-      "key": "screenShare.audioSource.auto",
-      "value": "Automático"
-    },
-    {
-      "key": "screenShare.audioSource.application",
-      "value": "Solo esta aplicación"
     },
     {
       "key": "screenShare.audioSource.system",
@@ -449,6 +385,118 @@
     {
       "key": "screenShare.source.browser",
       "value": "Pestaña, ventana o pantalla (se elige en el aviso del navegador)"
+    },
+    {
+      "key": "screenShare.live",
+      "value": "En vivo, {0} viendo"
+    },
+    {
+      "key": "screenShare.stopped",
+      "value": "Detenido"
+    },
+    {
+      "key": "screenShare.hint.pick",
+      "value": "Elige qué compartir y empieza."
+    },
+    {
+      "key": "screenShare.remove",
+      "value": "Quitar pantalla"
+    },
+    {
+      "key": "screenShare.remove.tooltip",
+      "value": "Quita tu pantalla del mundo. Dejar de compartir la deja en su sitio."
+    },
+    {
+      "key": "screenShare.noScreen",
+      "value": "No tienes ninguna pantalla aquí"
+    },
+    {
+      "key": "screenShare.noScreen.hint",
+      "value": "Coloca una para compartir tu propia pantalla."
+    },
+    {
+      "key": "screenShare.place",
+      "value": "Colocar pantalla"
+    },
+    {
+      "key": "screenShare.what",
+      "value": "Qué compartir"
+    },
+    {
+      "key": "screenShare.showAll",
+      "value": "Mostrar todo"
+    },
+    {
+      "key": "screenShare.more",
+      "value": "{0} más"
+    },
+    {
+      "key": "screenShare.tile.portal",
+      "value": "Pantalla o ventana"
+    },
+    {
+      "key": "screenShare.sound",
+      "value": "Sonido"
+    },
+    {
+      "key": "screenShare.sound.program",
+      "value": "Solo este programa"
+    },
+    {
+      "key": "screenShare.sound.tooltip.linux",
+      "value": "Linux solo puede compartir todo el sonido del ordenador, incluido el de Basis: quien esté cerca de tu pantalla también oye lo que oyes tú."
+    },
+    {
+      "key": "screenShare.pictureQuality",
+      "value": "Calidad de imagen"
+    },
+    {
+      "key": "screenShare.bandwidth",
+      "value": "Ancho de banda"
+    },
+    {
+      "key": "screenShare.others",
+      "value": "Pantallas de otros"
+    },
+    {
+      "key": "screenShare.others.none",
+      "value": "Nadie está compartiendo"
+    },
+    {
+      "key": "screenShare.others.one",
+      "value": "1 compartiendo"
+    },
+    {
+      "key": "screenShare.others.count",
+      "value": "{0} compartiendo"
+    },
+    {
+      "key": "screenShare.others.hidden",
+      "value": "Oculta por ti"
+    },
+    {
+      "key": "screenShare.others.show",
+      "value": "Mostrar"
+    },
+    {
+      "key": "screenShare.others.volume",
+      "value": "Volumen"
+    },
+    {
+      "key": "screenShare.notSharing",
+      "value": "Sin compartir"
+    },
+    {
+      "key": "screenShare.hint.offline",
+      "value": "Únete a un servidor para compartir tu pantalla."
+    },
+    {
+      "key": "screenShare.hint.unsupportedServer",
+      "value": "Este servidor no admite compartir pantalla."
+    },
+    {
+      "key": "screenShare.others.distance",
+      "value": "Distancia de visión"
     }
   ]
 }

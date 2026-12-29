@@ -11,18 +11,6 @@
       "value": "Condivisione schermo"
     },
     {
-      "key": "screenShare.yourShare",
-      "value": "Il tuo schermo"
-    },
-    {
-      "key": "screenShare.source",
-      "value": "Condividi"
-    },
-    {
-      "key": "screenShare.source.tooltip",
-      "value": "Il display o la finestra che vedranno tutti quelli vicino allo schermo."
-    },
-    {
       "key": "screenShare.source.display",
       "value": "{0} ({1}×{2})"
     },
@@ -175,14 +163,6 @@
       "value": "In visione"
     },
     {
-      "key": "screenShare.viewing.none",
-      "value": "Nessun altro sta condividendo uno schermo."
-    },
-    {
-      "key": "screenShare.viewing.count",
-      "value": "Schermi condivisi da altri: {0}"
-    },
-    {
       "key": "screenShare.receive",
       "value": "Mostra gli schermi degli altri"
     },
@@ -203,36 +183,12 @@
       "value": "Volume condivisione schermo"
     },
     {
-      "key": "screenShare.status.none",
-      "value": "Genera Condivisione schermo dalla tua Libreria per condividere il tuo schermo."
-    },
-    {
-      "key": "screenShare.status.idle",
-      "value": "Nessuna condivisione. Scegli cosa condividere e premi Avvia condivisione."
-    },
-    {
-      "key": "screenShare.status.offline",
-      "value": "Nessuna condivisione. Entra in un server per condividere il tuo schermo."
-    },
-    {
-      "key": "screenShare.status.unsupportedServer",
-      "value": "Nessuna condivisione. Questo server non supporta la condivisione dello schermo."
-    },
-    {
       "key": "screenShare.status.starting",
       "value": "Avvio…"
     },
     {
       "key": "screenShare.status.waiting",
       "value": "Condivisione di {0}. In attesa del server…"
-    },
-    {
-      "key": "screenShare.status.live",
-      "value": "Condivisione di {0}, {1} spettatori"
-    },
-    {
-      "key": "screenShare.status.error",
-      "value": "Interrotta: {0}"
     },
     {
       "key": "screenShare.status.noAudio",
@@ -287,10 +243,6 @@
       "value": "{0}×{1} · {2} fps"
     },
     {
-      "key": "screenShare.showHidden",
-      "value": "Mostra schermi nascosti"
-    },
-    {
       "key": "screenShare.showOn",
       "value": "Mostra su"
     },
@@ -305,10 +257,6 @@
     {
       "key": "screenShare.showOn.failed",
       "value": "Impossibile mostrare la tua condivisione lì: non hai il controllo di quel lettore."
-    },
-    {
-      "key": "screenShare.viewing.hidden",
-      "value": "Nascosti da te: {0}"
     },
     {
       "key": "settings.admin.title.lockScreenShare",
@@ -333,18 +281,6 @@
     {
       "key": "screenShare.audioSource",
       "value": "Sorgente audio"
-    },
-    {
-      "key": "screenShare.audioSource.tooltip",
-      "value": "Automatico condivide solo l'audio dell'app quando condividi una finestra, e tutto tranne Basis quando condividi uno schermo."
-    },
-    {
-      "key": "screenShare.audioSource.auto",
-      "value": "Automatico"
-    },
-    {
-      "key": "screenShare.audioSource.application",
-      "value": "Solo questa app"
     },
     {
       "key": "screenShare.audioSource.system",
@@ -449,6 +385,118 @@
     {
       "key": "screenShare.source.browser",
       "value": "Scheda, finestra o schermo (da scegliere nella richiesta del browser)"
+    },
+    {
+      "key": "screenShare.live",
+      "value": "In diretta, {0} spettatori"
+    },
+    {
+      "key": "screenShare.stopped",
+      "value": "Interrotta"
+    },
+    {
+      "key": "screenShare.hint.pick",
+      "value": "Scegli cosa condividere, poi avvia."
+    },
+    {
+      "key": "screenShare.remove",
+      "value": "Rimuovi schermo"
+    },
+    {
+      "key": "screenShare.remove.tooltip",
+      "value": "Toglie il tuo schermo dal mondo. Interrompi condivisione lo lascia al suo posto."
+    },
+    {
+      "key": "screenShare.noScreen",
+      "value": "Non hai uno schermo qui"
+    },
+    {
+      "key": "screenShare.noScreen.hint",
+      "value": "Posizionane uno per condividere il tuo schermo."
+    },
+    {
+      "key": "screenShare.place",
+      "value": "Posiziona schermo"
+    },
+    {
+      "key": "screenShare.what",
+      "value": "Cosa condividere"
+    },
+    {
+      "key": "screenShare.showAll",
+      "value": "Mostra tutto"
+    },
+    {
+      "key": "screenShare.more",
+      "value": "Altri {0}"
+    },
+    {
+      "key": "screenShare.tile.portal",
+      "value": "Schermo o finestra"
+    },
+    {
+      "key": "screenShare.sound",
+      "value": "Audio"
+    },
+    {
+      "key": "screenShare.sound.program",
+      "value": "Solo questo programma"
+    },
+    {
+      "key": "screenShare.sound.tooltip.linux",
+      "value": "Linux può condividere solo tutto l'audio del computer, compreso quello di Basis: chi è vicino al tuo schermo sente anche quello che senti tu."
+    },
+    {
+      "key": "screenShare.pictureQuality",
+      "value": "Qualità immagine"
+    },
+    {
+      "key": "screenShare.bandwidth",
+      "value": "Larghezza di banda"
+    },
+    {
+      "key": "screenShare.others",
+      "value": "Schermi degli altri"
+    },
+    {
+      "key": "screenShare.others.none",
+      "value": "Nessuno sta condividendo"
+    },
+    {
+      "key": "screenShare.others.one",
+      "value": "1 in condivisione"
+    },
+    {
+      "key": "screenShare.others.count",
+      "value": "{0} in condivisione"
+    },
+    {
+      "key": "screenShare.others.hidden",
+      "value": "Nascosto da te"
+    },
+    {
+      "key": "screenShare.others.show",
+      "value": "Mostra"
+    },
+    {
+      "key": "screenShare.others.volume",
+      "value": "Volume"
+    },
+    {
+      "key": "screenShare.notSharing",
+      "value": "Nessuna condivisione"
+    },
+    {
+      "key": "screenShare.hint.offline",
+      "value": "Entra in un server per condividere il tuo schermo."
+    },
+    {
+      "key": "screenShare.hint.unsupportedServer",
+      "value": "Questo server non supporta la condivisione dello schermo."
+    },
+    {
+      "key": "screenShare.others.distance",
+      "value": "Distanza di visione"
     }
   ]
 }

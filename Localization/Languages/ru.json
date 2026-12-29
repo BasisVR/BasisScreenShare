@@ -11,18 +11,6 @@
       "value": "Демонстрация экрана"
     },
     {
-      "key": "screenShare.yourShare",
-      "value": "Ваш экран"
-    },
-    {
-      "key": "screenShare.source",
-      "value": "Источник"
-    },
-    {
-      "key": "screenShare.source.tooltip",
-      "value": "Дисплей или окно, которое увидят все рядом с экраном."
-    },
-    {
       "key": "screenShare.source.display",
       "value": "{0} ({1}×{2})"
     },
@@ -175,14 +163,6 @@
       "value": "Просмотр"
     },
     {
-      "key": "screenShare.viewing.none",
-      "value": "Больше никто не демонстрирует экран."
-    },
-    {
-      "key": "screenShare.viewing.count",
-      "value": "Экранов от других: {0}"
-    },
-    {
       "key": "screenShare.receive",
       "value": "Показывать экраны других"
     },
@@ -203,36 +183,12 @@
       "value": "Громкость демонстрации экрана"
     },
     {
-      "key": "screenShare.status.none",
-      "value": "Создайте «Демонстрация экрана» из Библиотеки, чтобы показать свой экран."
-    },
-    {
-      "key": "screenShare.status.idle",
-      "value": "Демонстрация не идёт. Выберите, что показать, и нажмите «Начать демонстрацию»."
-    },
-    {
-      "key": "screenShare.status.offline",
-      "value": "Демонстрация не идёт. Подключитесь к серверу, чтобы показать свой экран."
-    },
-    {
-      "key": "screenShare.status.unsupportedServer",
-      "value": "Демонстрация не идёт. Этот сервер не поддерживает демонстрацию экрана."
-    },
-    {
       "key": "screenShare.status.starting",
       "value": "Запуск…"
     },
     {
       "key": "screenShare.status.waiting",
       "value": "Показ: {0}. Ожидание сервера…"
-    },
-    {
-      "key": "screenShare.status.live",
-      "value": "Показ: {0}, зрителей: {1}"
-    },
-    {
-      "key": "screenShare.status.error",
-      "value": "Остановлено: {0}"
     },
     {
       "key": "screenShare.status.noAudio",
@@ -287,10 +243,6 @@
       "value": "{0}×{1} · {2} к/с"
     },
     {
-      "key": "screenShare.showHidden",
-      "value": "Показать скрытые экраны"
-    },
-    {
       "key": "screenShare.showOn",
       "value": "Показывать на"
     },
@@ -305,10 +257,6 @@
     {
       "key": "screenShare.showOn.failed",
       "value": "Не удалось показать трансляцию там: у вас нет управления этим плеером."
-    },
-    {
-      "key": "screenShare.viewing.hidden",
-      "value": "Скрыто вами: {0}"
     },
     {
       "key": "settings.admin.title.lockScreenShare",
@@ -333,18 +281,6 @@
     {
       "key": "screenShare.audioSource",
       "value": "Источник звука"
-    },
-    {
-      "key": "screenShare.audioSource.tooltip",
-      "value": "Авто передаёт только звук приложения при показе окна и весь звук, кроме Basis, при показе экрана."
-    },
-    {
-      "key": "screenShare.audioSource.auto",
-      "value": "Авто"
-    },
-    {
-      "key": "screenShare.audioSource.application",
-      "value": "Только это приложение"
     },
     {
       "key": "screenShare.audioSource.system",
@@ -449,6 +385,118 @@
     {
       "key": "screenShare.source.browser",
       "value": "Вкладка, окно или экран (выбирается в запросе браузера)"
+    },
+    {
+      "key": "screenShare.live",
+      "value": "В эфире, смотрят: {0}"
+    },
+    {
+      "key": "screenShare.stopped",
+      "value": "Остановлено"
+    },
+    {
+      "key": "screenShare.hint.pick",
+      "value": "Выберите, что показать, и начните."
+    },
+    {
+      "key": "screenShare.remove",
+      "value": "Убрать экран"
+    },
+    {
+      "key": "screenShare.remove.tooltip",
+      "value": "Убирает ваш экран из мира. «Остановить демонстрацию» оставляет его на месте."
+    },
+    {
+      "key": "screenShare.noScreen",
+      "value": "У вас здесь нет экрана"
+    },
+    {
+      "key": "screenShare.noScreen.hint",
+      "value": "Поставьте его, чтобы показать свой экран."
+    },
+    {
+      "key": "screenShare.place",
+      "value": "Поставить экран"
+    },
+    {
+      "key": "screenShare.what",
+      "value": "Что показать"
+    },
+    {
+      "key": "screenShare.showAll",
+      "value": "Показать все"
+    },
+    {
+      "key": "screenShare.more",
+      "value": "Ещё {0}"
+    },
+    {
+      "key": "screenShare.tile.portal",
+      "value": "Экран или окно"
+    },
+    {
+      "key": "screenShare.sound",
+      "value": "Звук"
+    },
+    {
+      "key": "screenShare.sound.program",
+      "value": "Только эта программа"
+    },
+    {
+      "key": "screenShare.sound.tooltip.linux",
+      "value": "Linux может передавать только весь звук компьютера, включая звук самого Basis: люди у вашего экрана слышат и то, что слышите вы."
+    },
+    {
+      "key": "screenShare.pictureQuality",
+      "value": "Качество картинки"
+    },
+    {
+      "key": "screenShare.bandwidth",
+      "value": "Полоса пропускания"
+    },
+    {
+      "key": "screenShare.others",
+      "value": "Экраны других"
+    },
+    {
+      "key": "screenShare.others.none",
+      "value": "Никто не показывает"
+    },
+    {
+      "key": "screenShare.others.one",
+      "value": "Показывает: 1"
+    },
+    {
+      "key": "screenShare.others.count",
+      "value": "Показывают: {0}"
+    },
+    {
+      "key": "screenShare.others.hidden",
+      "value": "Скрыто вами"
+    },
+    {
+      "key": "screenShare.others.show",
+      "value": "Показать"
+    },
+    {
+      "key": "screenShare.others.volume",
+      "value": "Громкость"
+    },
+    {
+      "key": "screenShare.notSharing",
+      "value": "Демонстрация не идёт"
+    },
+    {
+      "key": "screenShare.hint.offline",
+      "value": "Подключитесь к серверу, чтобы показать свой экран."
+    },
+    {
+      "key": "screenShare.hint.unsupportedServer",
+      "value": "Этот сервер не поддерживает демонстрацию экрана."
+    },
+    {
+      "key": "screenShare.others.distance",
+      "value": "Дальность просмотра"
     }
   ]
 }

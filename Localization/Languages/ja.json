@@ -11,18 +11,6 @@
       "value": "画面共有"
     },
     {
-      "key": "screenShare.yourShare",
-      "value": "自分の画面"
-    },
-    {
-      "key": "screenShare.source",
-      "value": "共有対象"
-    },
-    {
-      "key": "screenShare.source.tooltip",
-      "value": "スクリーンの近くにいる全員に表示されるディスプレイまたはウィンドウ。"
-    },
-    {
       "key": "screenShare.source.display",
       "value": "{0} ({1}×{2})"
     },
@@ -175,14 +163,6 @@
       "value": "視聴"
     },
     {
-      "key": "screenShare.viewing.none",
-      "value": "他に画面を共有している人はいません。"
-    },
-    {
-      "key": "screenShare.viewing.count",
-      "value": "他の人が共有している画面: {0}"
-    },
-    {
       "key": "screenShare.receive",
       "value": "他の人の画面を表示"
     },
@@ -203,36 +183,12 @@
       "value": "画面共有の音量"
     },
     {
-      "key": "screenShare.status.none",
-      "value": "ライブラリから画面共有を出して、画面を共有しましょう。"
-    },
-    {
-      "key": "screenShare.status.idle",
-      "value": "共有していません。共有する対象を選んで「共有を開始」を押してください。"
-    },
-    {
-      "key": "screenShare.status.offline",
-      "value": "共有していません。画面を共有するにはサーバーに参加してください。"
-    },
-    {
-      "key": "screenShare.status.unsupportedServer",
-      "value": "共有していません。このサーバーは画面共有に対応していません。"
-    },
-    {
       "key": "screenShare.status.starting",
       "value": "開始中…"
     },
     {
       "key": "screenShare.status.waiting",
       "value": "{0}を共有中。サーバーを待っています…"
-    },
-    {
-      "key": "screenShare.status.live",
-      "value": "{0}を共有中、{1}人が視聴中"
-    },
-    {
-      "key": "screenShare.status.error",
-      "value": "停止しました: {0}"
     },
     {
       "key": "screenShare.status.noAudio",
@@ -287,10 +243,6 @@
       "value": "{0}×{1} · {2} fps"
     },
     {
-      "key": "screenShare.showHidden",
-      "value": "非表示の画面を表示"
-    },
-    {
       "key": "screenShare.showOn",
       "value": "表示先"
     },
@@ -305,10 +257,6 @@
     {
       "key": "screenShare.showOn.failed",
       "value": "そこに共有を表示できませんでした：そのプレイヤーの操作権がありません。"
-    },
-    {
-      "key": "screenShare.viewing.hidden",
-      "value": "非表示にした画面: {0}"
     },
     {
       "key": "settings.admin.title.lockScreenShare",
@@ -333,18 +281,6 @@
     {
       "key": "screenShare.audioSource",
       "value": "音声ソース"
-    },
-    {
-      "key": "screenShare.audioSource.tooltip",
-      "value": "自動では、ウィンドウを共有するとそのアプリの音だけ、画面を共有すると Basis 以外のすべての音を共有します。"
-    },
-    {
-      "key": "screenShare.audioSource.auto",
-      "value": "自動"
-    },
-    {
-      "key": "screenShare.audioSource.application",
-      "value": "このアプリのみ"
     },
     {
       "key": "screenShare.audioSource.system",
@@ -449,6 +385,118 @@
     {
       "key": "screenShare.source.browser",
       "value": "タブ、ウィンドウ、または画面（ブラウザーの確認画面で選択）"
+    },
+    {
+      "key": "screenShare.live",
+      "value": "配信中、{0}人が視聴中"
+    },
+    {
+      "key": "screenShare.stopped",
+      "value": "停止しました"
+    },
+    {
+      "key": "screenShare.hint.pick",
+      "value": "共有する対象を選んで開始してください。"
+    },
+    {
+      "key": "screenShare.remove",
+      "value": "画面を片付ける"
+    },
+    {
+      "key": "screenShare.remove.tooltip",
+      "value": "自分の画面をワールドから取り除きます。「共有を停止」では画面は残ります。"
+    },
+    {
+      "key": "screenShare.noScreen",
+      "value": "ここに自分の画面がありません"
+    },
+    {
+      "key": "screenShare.noScreen.hint",
+      "value": "画面を置くと、自分の画面を共有できます。"
+    },
+    {
+      "key": "screenShare.place",
+      "value": "画面を置く"
+    },
+    {
+      "key": "screenShare.what",
+      "value": "共有するもの"
+    },
+    {
+      "key": "screenShare.showAll",
+      "value": "すべて表示"
+    },
+    {
+      "key": "screenShare.more",
+      "value": "他{0}件"
+    },
+    {
+      "key": "screenShare.tile.portal",
+      "value": "画面またはウィンドウ"
+    },
+    {
+      "key": "screenShare.sound",
+      "value": "サウンド"
+    },
+    {
+      "key": "screenShare.sound.program",
+      "value": "このプログラムのみ"
+    },
+    {
+      "key": "screenShare.sound.tooltip.linux",
+      "value": "LinuxではBasis自体を含むコンピューター全体の音声しか共有できません。画面の近くにいる人には、あなたに聞こえている音も聞こえます。"
+    },
+    {
+      "key": "screenShare.pictureQuality",
+      "value": "画質の設定"
+    },
+    {
+      "key": "screenShare.bandwidth",
+      "value": "帯域幅"
+    },
+    {
+      "key": "screenShare.others",
+      "value": "他の人の画面"
+    },
+    {
+      "key": "screenShare.others.none",
+      "value": "共有している人はいません"
+    },
+    {
+      "key": "screenShare.others.one",
+      "value": "1人が共有中"
+    },
+    {
+      "key": "screenShare.others.count",
+      "value": "{0}人が共有中"
+    },
+    {
+      "key": "screenShare.others.hidden",
+      "value": "非表示にしました"
+    },
+    {
+      "key": "screenShare.others.show",
+      "value": "表示"
+    },
+    {
+      "key": "screenShare.others.volume",
+      "value": "音量"
+    },
+    {
+      "key": "screenShare.notSharing",
+      "value": "共有していません"
+    },
+    {
+      "key": "screenShare.hint.offline",
+      "value": "画面を共有するにはサーバーに参加してください。"
+    },
+    {
+      "key": "screenShare.hint.unsupportedServer",
+      "value": "このサーバーは画面共有に対応していません。"
+    },
+    {
+      "key": "screenShare.others.distance",
+      "value": "表示距離"
     }
   ]
 }

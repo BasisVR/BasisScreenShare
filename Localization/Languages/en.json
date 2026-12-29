@@ -11,18 +11,6 @@
       "value": "Screen Share"
     },
     {
-      "key": "screenShare.yourShare",
-      "value": "Your Screen"
-    },
-    {
-      "key": "screenShare.source",
-      "value": "Share"
-    },
-    {
-      "key": "screenShare.source.tooltip",
-      "value": "The display or window everyone near the screen will see."
-    },
-    {
       "key": "screenShare.source.display",
       "value": "{0} ({1}×{2})"
     },
@@ -175,14 +163,6 @@
       "value": "Watching"
     },
     {
-      "key": "screenShare.viewing.none",
-      "value": "Nobody else is sharing a screen."
-    },
-    {
-      "key": "screenShare.viewing.count",
-      "value": "Screens shared by others: {0}"
-    },
-    {
       "key": "screenShare.receive",
       "value": "Show Other People's Screens"
     },
@@ -203,36 +183,12 @@
       "value": "Screen Share Volume"
     },
     {
-      "key": "screenShare.status.none",
-      "value": "Spawn Screen Share from your Library to share your screen."
-    },
-    {
-      "key": "screenShare.status.idle",
-      "value": "Not sharing. Pick what to share and press Start Sharing."
-    },
-    {
-      "key": "screenShare.status.offline",
-      "value": "Not sharing. Join a server to share your screen."
-    },
-    {
-      "key": "screenShare.status.unsupportedServer",
-      "value": "Not sharing. This server does not support screen sharing."
-    },
-    {
       "key": "screenShare.status.starting",
       "value": "Starting…"
     },
     {
       "key": "screenShare.status.waiting",
       "value": "Sharing {0}. Waiting for the server…"
-    },
-    {
-      "key": "screenShare.status.live",
-      "value": "Sharing {0} with {1} watching"
-    },
-    {
-      "key": "screenShare.status.error",
-      "value": "Stopped: {0}"
     },
     {
       "key": "screenShare.status.noAudio",
@@ -303,10 +259,6 @@
       "value": "{0}×{1} · {2} fps"
     },
     {
-      "key": "screenShare.showHidden",
-      "value": "Show Hidden Screens"
-    },
-    {
       "key": "screenShare.showOn",
       "value": "Show On"
     },
@@ -321,10 +273,6 @@
     {
       "key": "screenShare.showOn.failed",
       "value": "Couldn't show your share there: you don't have control of that player."
-    },
-    {
-      "key": "screenShare.viewing.hidden",
-      "value": "Hidden by you: {0}"
     },
     {
       "key": "settings.admin.title.lockScreenShare",
@@ -349,18 +297,6 @@
     {
       "key": "screenShare.audioSource",
       "value": "Audio Source"
-    },
-    {
-      "key": "screenShare.audioSource.tooltip",
-      "value": "Auto shares only the shared window's app when you share a window, and everything except Basis when you share a display."
-    },
-    {
-      "key": "screenShare.audioSource.auto",
-      "value": "Auto"
-    },
-    {
-      "key": "screenShare.audioSource.application",
-      "value": "This App Only"
     },
     {
       "key": "screenShare.audioSource.system",
@@ -449,6 +385,118 @@
     {
       "key": "screenShare.source.browser",
       "value": "Tab, window or screen (chosen in the browser prompt)"
+    },
+    {
+      "key": "screenShare.live",
+      "value": "Live, {0} watching"
+    },
+    {
+      "key": "screenShare.stopped",
+      "value": "Stopped"
+    },
+    {
+      "key": "screenShare.hint.pick",
+      "value": "Pick what to share, then start."
+    },
+    {
+      "key": "screenShare.remove",
+      "value": "Remove Screen"
+    },
+    {
+      "key": "screenShare.remove.tooltip",
+      "value": "Takes your screen out of the world. Stop Sharing leaves it standing."
+    },
+    {
+      "key": "screenShare.noScreen",
+      "value": "You have no screen here"
+    },
+    {
+      "key": "screenShare.noScreen.hint",
+      "value": "Place one to share your own screen."
+    },
+    {
+      "key": "screenShare.place",
+      "value": "Place Screen"
+    },
+    {
+      "key": "screenShare.what",
+      "value": "What to Share"
+    },
+    {
+      "key": "screenShare.showAll",
+      "value": "Show All"
+    },
+    {
+      "key": "screenShare.more",
+      "value": "{0} more"
+    },
+    {
+      "key": "screenShare.tile.portal",
+      "value": "Screen or Window"
+    },
+    {
+      "key": "screenShare.sound",
+      "value": "Sound"
+    },
+    {
+      "key": "screenShare.sound.program",
+      "value": "Only This Program"
+    },
+    {
+      "key": "screenShare.sound.tooltip.linux",
+      "value": "Linux can only share all of the computer's sound, and that includes Basis itself: people near your screen also hear what you hear."
+    },
+    {
+      "key": "screenShare.pictureQuality",
+      "value": "Picture Quality"
+    },
+    {
+      "key": "screenShare.bandwidth",
+      "value": "Bandwidth"
+    },
+    {
+      "key": "screenShare.others",
+      "value": "Other People's Screens"
+    },
+    {
+      "key": "screenShare.others.none",
+      "value": "Nobody is sharing"
+    },
+    {
+      "key": "screenShare.others.one",
+      "value": "1 is sharing"
+    },
+    {
+      "key": "screenShare.others.count",
+      "value": "{0} are sharing"
+    },
+    {
+      "key": "screenShare.others.hidden",
+      "value": "Hidden by you"
+    },
+    {
+      "key": "screenShare.others.show",
+      "value": "Show"
+    },
+    {
+      "key": "screenShare.others.volume",
+      "value": "Volume"
+    },
+    {
+      "key": "screenShare.notSharing",
+      "value": "Not sharing"
+    },
+    {
+      "key": "screenShare.hint.offline",
+      "value": "Join a server to share your screen."
+    },
+    {
+      "key": "screenShare.hint.unsupportedServer",
+      "value": "This server does not support screen sharing."
+    },
+    {
+      "key": "screenShare.others.distance",
+      "value": "View Distance"
     }
   ]
 }

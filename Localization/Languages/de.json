@@ -11,18 +11,6 @@
       "value": "Bildschirmfreigabe"
     },
     {
-      "key": "screenShare.yourShare",
-      "value": "Dein Bildschirm"
-    },
-    {
-      "key": "screenShare.source",
-      "value": "Freigeben"
-    },
-    {
-      "key": "screenShare.source.tooltip",
-      "value": "Die Anzeige oder das Fenster, das alle in der Nähe des Bildschirms sehen."
-    },
-    {
       "key": "screenShare.source.display",
       "value": "{0} ({1}×{2})"
     },
@@ -175,14 +163,6 @@
       "value": "Zuschauen"
     },
     {
-      "key": "screenShare.viewing.none",
-      "value": "Niemand sonst gibt einen Bildschirm frei."
-    },
-    {
-      "key": "screenShare.viewing.count",
-      "value": "Von anderen freigegebene Bildschirme: {0}"
-    },
-    {
       "key": "screenShare.receive",
       "value": "Bildschirme anderer anzeigen"
     },
@@ -203,36 +183,12 @@
       "value": "Lautstärke der Bildschirmfreigabe"
     },
     {
-      "key": "screenShare.status.none",
-      "value": "Spawne Bildschirmfreigabe aus deiner Bibliothek, um deinen Bildschirm zu teilen."
-    },
-    {
-      "key": "screenShare.status.idle",
-      "value": "Keine Freigabe. Wähle aus, was du teilen möchtest, und drücke Freigabe starten."
-    },
-    {
-      "key": "screenShare.status.offline",
-      "value": "Keine Freigabe. Tritt einem Server bei, um deinen Bildschirm zu teilen."
-    },
-    {
-      "key": "screenShare.status.unsupportedServer",
-      "value": "Keine Freigabe. Dieser Server unterstützt keine Bildschirmfreigabe."
-    },
-    {
       "key": "screenShare.status.starting",
       "value": "Wird gestartet…"
     },
     {
       "key": "screenShare.status.waiting",
       "value": "{0} wird geteilt. Warte auf den Server…"
-    },
-    {
-      "key": "screenShare.status.live",
-      "value": "{0} wird geteilt, {1} schauen zu"
-    },
-    {
-      "key": "screenShare.status.error",
-      "value": "Gestoppt: {0}"
     },
     {
       "key": "screenShare.status.noAudio",
@@ -287,10 +243,6 @@
       "value": "{0}×{1} · {2} fps"
     },
     {
-      "key": "screenShare.showHidden",
-      "value": "Ausgeblendete Bildschirme zeigen"
-    },
-    {
       "key": "screenShare.showOn",
       "value": "Zeigen auf"
     },
@@ -305,10 +257,6 @@
     {
       "key": "screenShare.showOn.failed",
       "value": "Deine Freigabe konnte dort nicht gezeigt werden: Du hast keine Kontrolle über diesen Player."
-    },
-    {
-      "key": "screenShare.viewing.hidden",
-      "value": "Von dir ausgeblendet: {0}"
     },
     {
       "key": "settings.admin.title.lockScreenShare",
@@ -333,18 +281,6 @@
     {
       "key": "screenShare.audioSource",
       "value": "Audioquelle"
-    },
-    {
-      "key": "screenShare.audioSource.tooltip",
-      "value": "Automatisch teilt beim Freigeben eines Fensters nur den Ton dieser App und beim Freigeben eines Bildschirms alles außer Basis."
-    },
-    {
-      "key": "screenShare.audioSource.auto",
-      "value": "Automatisch"
-    },
-    {
-      "key": "screenShare.audioSource.application",
-      "value": "Nur diese App"
     },
     {
       "key": "screenShare.audioSource.system",
@@ -449,6 +385,118 @@
     {
       "key": "screenShare.source.browser",
       "value": "Tab, Fenster oder Bildschirm (Auswahl in der Browser-Abfrage)"
+    },
+    {
+      "key": "screenShare.live",
+      "value": "Live, {0} schauen zu"
+    },
+    {
+      "key": "screenShare.stopped",
+      "value": "Gestoppt"
+    },
+    {
+      "key": "screenShare.hint.pick",
+      "value": "Wähle aus, was du teilen möchtest, und starte."
+    },
+    {
+      "key": "screenShare.remove",
+      "value": "Bildschirm entfernen"
+    },
+    {
+      "key": "screenShare.remove.tooltip",
+      "value": "Nimmt deinen Bildschirm aus der Welt. Freigabe beenden lässt ihn stehen."
+    },
+    {
+      "key": "screenShare.noScreen",
+      "value": "Du hast hier keinen Bildschirm"
+    },
+    {
+      "key": "screenShare.noScreen.hint",
+      "value": "Stelle einen auf, um deinen eigenen Bildschirm zu teilen."
+    },
+    {
+      "key": "screenShare.place",
+      "value": "Bildschirm aufstellen"
+    },
+    {
+      "key": "screenShare.what",
+      "value": "Was geteilt wird"
+    },
+    {
+      "key": "screenShare.showAll",
+      "value": "Alle anzeigen"
+    },
+    {
+      "key": "screenShare.more",
+      "value": "{0} weitere"
+    },
+    {
+      "key": "screenShare.tile.portal",
+      "value": "Bildschirm oder Fenster"
+    },
+    {
+      "key": "screenShare.sound",
+      "value": "Ton"
+    },
+    {
+      "key": "screenShare.sound.program",
+      "value": "Nur dieses Programm"
+    },
+    {
+      "key": "screenShare.sound.tooltip.linux",
+      "value": "Linux kann nur den gesamten Ton des Computers teilen, auch den von Basis selbst: Wer bei deinem Bildschirm steht, hört auch, was du hörst."
+    },
+    {
+      "key": "screenShare.pictureQuality",
+      "value": "Bildqualität"
+    },
+    {
+      "key": "screenShare.bandwidth",
+      "value": "Bandbreite"
+    },
+    {
+      "key": "screenShare.others",
+      "value": "Bildschirme anderer Personen"
+    },
+    {
+      "key": "screenShare.others.none",
+      "value": "Niemand teilt gerade"
+    },
+    {
+      "key": "screenShare.others.one",
+      "value": "1 Person teilt"
+    },
+    {
+      "key": "screenShare.others.count",
+      "value": "{0} Personen teilen"
+    },
+    {
+      "key": "screenShare.others.hidden",
+      "value": "Von dir ausgeblendet"
+    },
+    {
+      "key": "screenShare.others.show",
+      "value": "Zeigen"
+    },
+    {
+      "key": "screenShare.others.volume",
+      "value": "Lautstärke"
+    },
+    {
+      "key": "screenShare.notSharing",
+      "value": "Nichts wird geteilt"
+    },
+    {
+      "key": "screenShare.hint.offline",
+      "value": "Tritt einem Server bei, um deinen Bildschirm zu teilen."
+    },
+    {
+      "key": "screenShare.hint.unsupportedServer",
+      "value": "Dieser Server unterstützt keine Bildschirmfreigabe."
+    },
+    {
+      "key": "screenShare.others.distance",
+      "value": "Sichtweite"
     }
   ]
 }

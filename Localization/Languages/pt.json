@@ -11,18 +11,6 @@
       "value": "Compartilhamento de tela"
     },
     {
-      "key": "screenShare.yourShare",
-      "value": "Sua tela"
-    },
-    {
-      "key": "screenShare.source",
-      "value": "Compartilhar"
-    },
-    {
-      "key": "screenShare.source.tooltip",
-      "value": "O monitor ou a janela que todos perto da tela verão."
-    },
-    {
       "key": "screenShare.source.display",
       "value": "{0} ({1}×{2})"
     },
@@ -175,14 +163,6 @@
       "value": "Assistindo"
     },
     {
-      "key": "screenShare.viewing.none",
-      "value": "Ninguém mais está compartilhando a tela."
-    },
-    {
-      "key": "screenShare.viewing.count",
-      "value": "Telas compartilhadas por outros: {0}"
-    },
-    {
       "key": "screenShare.receive",
       "value": "Mostrar telas de outras pessoas"
     },
@@ -203,36 +183,12 @@
       "value": "Volume do compartilhamento de tela"
     },
     {
-      "key": "screenShare.status.none",
-      "value": "Gere o Compartilhamento de tela pela sua Biblioteca para compartilhar sua tela."
-    },
-    {
-      "key": "screenShare.status.idle",
-      "value": "Sem compartilhamento. Escolha o que compartilhar e pressione Iniciar compartilhamento."
-    },
-    {
-      "key": "screenShare.status.offline",
-      "value": "Sem compartilhamento. Entre em um servidor para compartilhar sua tela."
-    },
-    {
-      "key": "screenShare.status.unsupportedServer",
-      "value": "Sem compartilhamento. Este servidor não suporta compartilhamento de tela."
-    },
-    {
       "key": "screenShare.status.starting",
       "value": "Iniciando…"
     },
     {
       "key": "screenShare.status.waiting",
       "value": "Compartilhando {0}. Aguardando o servidor…"
-    },
-    {
-      "key": "screenShare.status.live",
-      "value": "Compartilhando {0} com {1} assistindo"
-    },
-    {
-      "key": "screenShare.status.error",
-      "value": "Parado: {0}"
     },
     {
       "key": "screenShare.status.noAudio",
@@ -287,10 +243,6 @@
       "value": "{0}×{1} · {2} fps"
     },
     {
-      "key": "screenShare.showHidden",
-      "value": "Mostrar telas ocultas"
-    },
-    {
       "key": "screenShare.showOn",
       "value": "Mostrar em"
     },
@@ -305,10 +257,6 @@
     {
       "key": "screenShare.showOn.failed",
       "value": "Não foi possível mostrar a tua partilha aí: não tens o controlo desse leitor."
-    },
-    {
-      "key": "screenShare.viewing.hidden",
-      "value": "Ocultadas por você: {0}"
     },
     {
       "key": "settings.admin.title.lockScreenShare",
@@ -333,18 +281,6 @@
     {
       "key": "screenShare.audioSource",
       "value": "Fonte de áudio"
-    },
-    {
-      "key": "screenShare.audioSource.tooltip",
-      "value": "Automático compartilha só o áudio do app ao compartilhar uma janela, e tudo menos o Basis ao compartilhar uma tela."
-    },
-    {
-      "key": "screenShare.audioSource.auto",
-      "value": "Automático"
-    },
-    {
-      "key": "screenShare.audioSource.application",
-      "value": "Somente este app"
     },
     {
       "key": "screenShare.audioSource.system",
@@ -449,6 +385,118 @@
     {
       "key": "screenShare.source.browser",
       "value": "Guia, janela ou tela (escolhida no aviso do navegador)"
+    },
+    {
+      "key": "screenShare.live",
+      "value": "Ao vivo, {0} assistindo"
+    },
+    {
+      "key": "screenShare.stopped",
+      "value": "Parado"
+    },
+    {
+      "key": "screenShare.hint.pick",
+      "value": "Escolha o que compartilhar e inicie."
+    },
+    {
+      "key": "screenShare.remove",
+      "value": "Remover tela"
+    },
+    {
+      "key": "screenShare.remove.tooltip",
+      "value": "Tira sua tela do mundo. Parar compartilhamento a deixa no lugar."
+    },
+    {
+      "key": "screenShare.noScreen",
+      "value": "Você não tem uma tela aqui"
+    },
+    {
+      "key": "screenShare.noScreen.hint",
+      "value": "Coloque uma para compartilhar sua própria tela."
+    },
+    {
+      "key": "screenShare.place",
+      "value": "Colocar tela"
+    },
+    {
+      "key": "screenShare.what",
+      "value": "O que compartilhar"
+    },
+    {
+      "key": "screenShare.showAll",
+      "value": "Mostrar tudo"
+    },
+    {
+      "key": "screenShare.more",
+      "value": "Mais {0}"
+    },
+    {
+      "key": "screenShare.tile.portal",
+      "value": "Tela ou janela"
+    },
+    {
+      "key": "screenShare.sound",
+      "value": "Som"
+    },
+    {
+      "key": "screenShare.sound.program",
+      "value": "Somente este programa"
+    },
+    {
+      "key": "screenShare.sound.tooltip.linux",
+      "value": "O Linux só consegue compartilhar todo o som do computador, incluindo o do Basis: quem está perto da sua tela também ouve o que você ouve."
+    },
+    {
+      "key": "screenShare.pictureQuality",
+      "value": "Qualidade da imagem"
+    },
+    {
+      "key": "screenShare.bandwidth",
+      "value": "Largura de banda"
+    },
+    {
+      "key": "screenShare.others",
+      "value": "Telas de outras pessoas"
+    },
+    {
+      "key": "screenShare.others.none",
+      "value": "Ninguém está compartilhando"
+    },
+    {
+      "key": "screenShare.others.one",
+      "value": "1 compartilhando"
+    },
+    {
+      "key": "screenShare.others.count",
+      "value": "{0} compartilhando"
+    },
+    {
+      "key": "screenShare.others.hidden",
+      "value": "Ocultada por você"
+    },
+    {
+      "key": "screenShare.others.show",
+      "value": "Mostrar"
+    },
+    {
+      "key": "screenShare.others.volume",
+      "value": "Volume"
+    },
+    {
+      "key": "screenShare.notSharing",
+      "value": "Sem compartilhamento"
+    },
+    {
+      "key": "screenShare.hint.offline",
+      "value": "Entre em um servidor para compartilhar sua tela."
+    },
+    {
+      "key": "screenShare.hint.unsupportedServer",
+      "value": "Este servidor não suporta compartilhamento de tela."
+    },
+    {
+      "key": "screenShare.others.distance",
+      "value": "Distância de visualização"
     }
   ]
 }

@@ -22,6 +22,7 @@ public class BasisScreenShare : MonoBehaviour
     public string StatusError { get; private set; }
     public string SourceId { get; private set; }
     public string SourceName { get; private set; }
+    public BasisScreenShareNative.Source Source => source;
     public bool PortalSource => source != null && source.IsPortal;
     public bool CameraSource => source != null && source.IsCamera;
     public int Viewers { get; private set; }
@@ -40,6 +41,8 @@ public class BasisScreenShare : MonoBehaviour
     ulong stallDecoded;
     ulong capture, attachedPreview, attachedCapture;
     bool accepted, previewOpen, awaitingStart;
+    // Several settings can change at once, such as the two behind the sound choice. The capture opens again only once.
+    bool recastDue;
     volatile bool directChanged;
     BasisScreenShareSender sender;
     float nextPose, nextStatus, nextKeyRequest;
@@ -140,12 +143,28 @@ public class BasisScreenShare : MonoBehaviour
         if (controls != null && controls.Visible != menuOpen) controls.SetVisible(menuOpen);
     }
 
-    public void OnHidePressed()
+    /// <summary>Takes someone else's screen out of view.</summary>
+    public void HideScreen()
+    {
+        if (!IsRemote)
+        {
+            return;
+        }
+        if (Remote != null)
+        {
+            BasisScreenShareClient.Hide(Remote);
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
+
+    /// <summary>Stops the share and takes the player's own screen out of the world.</summary>
+    public void RemoveScreen()
     {
         if (IsRemote)
         {
-            if (Remote != null) BasisScreenShareClient.Hide(Remote);
-            else Destroy(gameObject);
             return;
         }
         StopSharing();
@@ -169,13 +188,15 @@ public class BasisScreenShare : MonoBehaviour
         BasisScreenShareSettings.Resolution.OnChanged += OnTextSettingChanged;
         BasisScreenShareSettings.FrameRate.OnChanged += OnTextSettingChanged;
         BasisScreenShareSettings.Quality.OnChanged += OnTextSettingChanged;
-        BasisScreenShareSettings.AudioSource.OnChanged += OnTextSettingChanged;
+        BasisScreenShareSettings.AudioSource.OnChanged += OnAudioSourceChanged;
         BasisScreenShareSettings.ShareAudio.OnChanged += OnToggleSettingChanged;
         BasisScreenShareSettings.ShowCursor.OnChanged += OnToggleSettingChanged;
         BasisScreenSharePanelProvider.OpenPanel();
     }
 
-    void OnTextSettingChanged(string _) => Recast(source);
+    void OnTextSettingChanged(string _) => recastDue = IsSharing;
+
+    void OnAudioSourceChanged(string _) => OnToggleSettingChanged(true);
 
     void OnToggleSettingChanged(bool _)
     {
@@ -183,7 +204,7 @@ public class BasisScreenShare : MonoBehaviour
         {
             return;
         }
-        Recast(source);
+        recastDue = IsSharing;
     }
 
     public bool IsSharing => State != ShareState.Idle && State != ShareState.Error;
@@ -248,6 +269,7 @@ public class BasisScreenShare : MonoBehaviour
 
     bool OpenCapture(BasisScreenShareNative.Source source, long ptsBase)
     {
+        recastDue = false;
         if (BasisScreenShareNative.CanCapture && !BasisScreenShareNative.PluginCurrent) return Fail(BasisLocalization.Get(Application.isEditor ? "screenShare.error.restart" : "screenShare.error.pluginMissing"));
         if (source == null || (source.IsCamera ? !BasisScreenShareNative.CanCaptureCamera : !BasisScreenShareNative.CanCapture))
         {
@@ -258,7 +280,7 @@ public class BasisScreenShare : MonoBehaviour
         int fps = BasisScreenShareSettings.Fps(BasisScreenShareSettings.FrameRate.RawValue);
         bitrateSize = BasisScreenShareSettings.EncodedSize(max, new Vector2Int(source.width, source.height));
         TargetKbps = BasisScreenShareSettings.Bitrate(BasisScreenShareSettings.Quality.RawValue, bitrateSize, fps, BasisScreenShareClient.ServerMaxKbps);
-        BasisScreenShareNative.Config config = new BasisScreenShareNative.Config { AudioSource = BasisScreenShareSettings.AudioSource.RawValue, PtsBaseUs = ptsBase, SourceId = source.id, MaxWidth = max.x, MaxHeight = max.y, Fps = fps, BitrateKbps = TargetKbps, KeyframeIntervalMs = 10000, AudioBitrateKbps = BasisScreenShareSettings.AudioBitrateKbps, Cursor = !source.IsCamera && BasisScreenShareSettings.ShowCursor.RawValue, Audio = !source.IsCamera && BasisScreenShareSettings.ShareAudio.RawValue };
+        BasisScreenShareNative.Config config = new BasisScreenShareNative.Config { AudioSource = BasisScreenShareSound.Sent(BasisScreenShareNative.IsLinux, BasisScreenShareSettings.AudioSource.RawValue), PtsBaseUs = ptsBase, SourceId = source.id, MaxWidth = max.x, MaxHeight = max.y, Fps = fps, BitrateKbps = TargetKbps, KeyframeIntervalMs = 10000, AudioBitrateKbps = BasisScreenShareSettings.AudioBitrateKbps, Cursor = !source.IsCamera && BasisScreenShareSettings.ShowCursor.RawValue, Audio = !source.IsCamera && BasisScreenShareSettings.ShareAudio.RawValue };
         if (!BasisScreenShareNative.Open(config, out capture)) return Fail(BasisLocalization.Get("screenShare.error.open"));
         if (source.IsCamera && !BasisScreenShareNative.IsWeb)
         {
@@ -283,8 +305,10 @@ public class BasisScreenShare : MonoBehaviour
         return false;
     }
 
+    /// <summary>Ends the share. The screen stays where it is.</summary>
     public void StopSharing()
     {
+        recastDue = false;
         StopCapture(true);
         State = ShareState.Idle;
         Raise();
@@ -377,6 +401,11 @@ public class BasisScreenShare : MonoBehaviour
 
     void UpdateLocal()
     {
+        if (recastDue)
+        {
+            recastDue = false;
+            Recast(source);
+        }
         if (capture == 0) return;
         camera?.Pump(capture);
 #if UNITY_WEBGL && !UNITY_EDITOR
@@ -570,7 +599,7 @@ public class BasisScreenShare : MonoBehaviour
         BasisScreenShareSettings.Resolution.OnChanged -= OnTextSettingChanged;
         BasisScreenShareSettings.FrameRate.OnChanged -= OnTextSettingChanged;
         BasisScreenShareSettings.Quality.OnChanged -= OnTextSettingChanged;
-        BasisScreenShareSettings.AudioSource.OnChanged -= OnTextSettingChanged;
+        BasisScreenShareSettings.AudioSource.OnChanged -= OnAudioSourceChanged;
         BasisScreenShareSettings.ShareAudio.OnChanged -= OnToggleSettingChanged;
         BasisScreenShareSettings.ShowCursor.OnChanged -= OnToggleSettingChanged;
         StopCapture(true);

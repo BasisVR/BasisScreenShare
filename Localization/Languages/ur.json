@@ -11,18 +11,6 @@
       "value": "اسکرین شیئر"
     },
     {
-      "key": "screenShare.yourShare",
-      "value": "آپ کی اسکرین"
-    },
-    {
-      "key": "screenShare.source",
-      "value": "شیئر"
-    },
-    {
-      "key": "screenShare.source.tooltip",
-      "value": "وہ ڈسپلے یا ونڈو جو اسکرین کے قریب ہر کوئی دیکھے گا۔"
-    },
-    {
       "key": "screenShare.source.display",
       "value": "{0} ({1}×{2})"
     },
@@ -175,14 +163,6 @@
       "value": "دیکھنا"
     },
     {
-      "key": "screenShare.viewing.none",
-      "value": "کوئی اور اسکرین شیئر نہیں کر رہا۔"
-    },
-    {
-      "key": "screenShare.viewing.count",
-      "value": "دوسروں کی شیئر کردہ اسکرینیں: {0}"
-    },
-    {
       "key": "screenShare.receive",
       "value": "دوسروں کی اسکرینیں دکھائیں"
     },
@@ -203,36 +183,12 @@
       "value": "اسکرین شیئر والیوم"
     },
     {
-      "key": "screenShare.status.none",
-      "value": "اپنی اسکرین شیئر کرنے کے لیے اپنی لائبریری سے اسکرین شیئر اسپان کریں۔"
-    },
-    {
-      "key": "screenShare.status.idle",
-      "value": "شیئر نہیں ہو رہا۔ منتخب کریں کہ کیا شیئر کرنا ہے اور شیئرنگ شروع کریں دبائیں۔"
-    },
-    {
-      "key": "screenShare.status.offline",
-      "value": "شیئر نہیں ہو رہا۔ اپنی اسکرین شیئر کرنے کے لیے کسی سرور میں شامل ہوں۔"
-    },
-    {
-      "key": "screenShare.status.unsupportedServer",
-      "value": "شیئر نہیں ہو رہا۔ یہ سرور اسکرین شیئرنگ کی سہولت نہیں دیتا۔"
-    },
-    {
       "key": "screenShare.status.starting",
       "value": "شروع ہو رہا ہے…"
     },
     {
       "key": "screenShare.status.waiting",
       "value": "{0} شیئر ہو رہا ہے۔ سرور کا انتظار…"
-    },
-    {
-      "key": "screenShare.status.live",
-      "value": "{0} شیئر ہو رہا ہے، {1} دیکھ رہے ہیں"
-    },
-    {
-      "key": "screenShare.status.error",
-      "value": "رک گیا: {0}"
     },
     {
       "key": "screenShare.status.noAudio",
@@ -287,10 +243,6 @@
       "value": "{0}×{1} · {2} fps"
     },
     {
-      "key": "screenShare.showHidden",
-      "value": "چھپی ہوئی اسکرینیں دکھائیں"
-    },
-    {
       "key": "screenShare.showOn",
       "value": "یہاں دکھائیں"
     },
@@ -305,10 +257,6 @@
     {
       "key": "screenShare.showOn.failed",
       "value": "آپ کا شیئر وہاں نہیں دکھایا جا سکا: آپ کے پاس اس پلیئر کا کنٹرول نہیں ہے۔"
-    },
-    {
-      "key": "screenShare.viewing.hidden",
-      "value": "آپ نے چھپائیں: {0}"
     },
     {
       "key": "settings.admin.title.lockScreenShare",
@@ -333,18 +281,6 @@
     {
       "key": "screenShare.audioSource",
       "value": "آڈیو ماخذ"
-    },
-    {
-      "key": "screenShare.audioSource.tooltip",
-      "value": "خودکار ونڈو شیئر کرنے پر صرف اسی ایپ کی آواز اور ڈسپلے شیئر کرنے پر Basis کے سوا سب کچھ شیئر کرتا ہے۔"
-    },
-    {
-      "key": "screenShare.audioSource.auto",
-      "value": "خودکار"
-    },
-    {
-      "key": "screenShare.audioSource.application",
-      "value": "صرف یہ ایپ"
     },
     {
       "key": "screenShare.audioSource.system",
@@ -449,6 +385,118 @@
     {
       "key": "screenShare.source.browser",
       "value": "ٹیب، ونڈو یا اسکرین (براؤزر کے پرامپٹ میں منتخب کریں)"
+    },
+    {
+      "key": "screenShare.live",
+      "value": "لائیو، {0} دیکھ رہے ہیں"
+    },
+    {
+      "key": "screenShare.stopped",
+      "value": "رک گیا"
+    },
+    {
+      "key": "screenShare.hint.pick",
+      "value": "منتخب کریں کہ کیا شیئر کرنا ہے، پھر شروع کریں۔"
+    },
+    {
+      "key": "screenShare.remove",
+      "value": "اسکرین ہٹائیں"
+    },
+    {
+      "key": "screenShare.remove.tooltip",
+      "value": "آپ کی اسکرین کو ورلڈ سے ہٹاتا ہے۔ شیئرنگ بند کرنے پر وہ وہیں رہتی ہے۔"
+    },
+    {
+      "key": "screenShare.noScreen",
+      "value": "یہاں آپ کی کوئی اسکرین نہیں"
+    },
+    {
+      "key": "screenShare.noScreen.hint",
+      "value": "اپنی اسکرین شیئر کرنے کے لیے ایک رکھیں۔"
+    },
+    {
+      "key": "screenShare.place",
+      "value": "اسکرین رکھیں"
+    },
+    {
+      "key": "screenShare.what",
+      "value": "کیا شیئر کرنا ہے"
+    },
+    {
+      "key": "screenShare.showAll",
+      "value": "سب دکھائیں"
+    },
+    {
+      "key": "screenShare.more",
+      "value": "{0} مزید"
+    },
+    {
+      "key": "screenShare.tile.portal",
+      "value": "اسکرین یا ونڈو"
+    },
+    {
+      "key": "screenShare.sound",
+      "value": "آواز"
+    },
+    {
+      "key": "screenShare.sound.program",
+      "value": "صرف یہ پروگرام"
+    },
+    {
+      "key": "screenShare.sound.tooltip.linux",
+      "value": "Linux صرف پورے کمپیوٹر کی آواز شیئر کر سکتا ہے، جس میں خود Basis کی آواز بھی شامل ہے: آپ کی اسکرین کے قریب موجود لوگ وہ بھی سنتے ہیں جو آپ سنتے ہیں۔"
+    },
+    {
+      "key": "screenShare.pictureQuality",
+      "value": "تصویر کا معیار"
+    },
+    {
+      "key": "screenShare.bandwidth",
+      "value": "بینڈوڈتھ"
+    },
+    {
+      "key": "screenShare.others",
+      "value": "دوسروں کی اسکرینیں"
+    },
+    {
+      "key": "screenShare.others.none",
+      "value": "کوئی شیئر نہیں کر رہا"
+    },
+    {
+      "key": "screenShare.others.one",
+      "value": "1 شیئر کر رہا ہے"
+    },
+    {
+      "key": "screenShare.others.count",
+      "value": "{0} شیئر کر رہے ہیں"
+    },
+    {
+      "key": "screenShare.others.hidden",
+      "value": "آپ نے چھپائی"
+    },
+    {
+      "key": "screenShare.others.show",
+      "value": "دکھائیں"
+    },
+    {
+      "key": "screenShare.others.volume",
+      "value": "والیوم"
+    },
+    {
+      "key": "screenShare.notSharing",
+      "value": "شیئر نہیں ہو رہا"
+    },
+    {
+      "key": "screenShare.hint.offline",
+      "value": "اپنی اسکرین شیئر کرنے کے لیے کسی سرور میں شامل ہوں۔"
+    },
+    {
+      "key": "screenShare.hint.unsupportedServer",
+      "value": "یہ سرور اسکرین شیئرنگ کی سہولت نہیں دیتا۔"
+    },
+    {
+      "key": "screenShare.others.distance",
+      "value": "دیکھنے کا فاصلہ"
     }
   ]
 }
