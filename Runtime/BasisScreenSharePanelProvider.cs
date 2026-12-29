@@ -15,6 +15,7 @@ public partial class BasisScreenSharePanelProvider : BasisMenuActionProvider<Bas
     public override string Title => StaticTitle;
     public override string IconAddress => AddressableAssets.Sprites.Computer;
     public override int Order => 9;
+    public override BasisMenuGroup MenuGroup => BasisMenuGroup.World;
     public override bool Hidden => BasisScreenShareClient.Count == 0;
     BasisMenuPanel panel;
     PanelElementDescriptor statusGroup, viewingGroup;
@@ -87,7 +88,11 @@ public partial class BasisScreenSharePanelProvider : BasisMenuActionProvider<Bas
     public static void OpenPanel()
     {
         if (instance == null || BasisMainMenu.ActiveMenuTitle == StaticTitle) return;
-        if (!BasisMenuBase<BasisMainMenu>.Instance) return;
+        if (!BasisMenuBase<BasisMainMenu>.Instance)
+        {
+            BasisMainMenu.OpenWithProvider(instance);
+            return;
+        }
         instance.RunAction();
     }
 
